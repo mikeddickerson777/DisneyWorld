@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walt Disney World Trip Planner — May 16–30, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D78C;
+    --gold-dark: #8B6914;
+    --navy: #1A2744;
+    --navy-light: #2A3D6B;
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE0;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --red: #C0392B;
+    --red-light: #FDEAEA;
+    --text: #2C2416;
+    --text-muted: #6B5E48;
+    --text-light: #9A8E7A;
+    --border: rgba(201,168,76,0.25);
+    --card-bg: #FFFFFF;
+    --shadow: 0 2px 12px rgba(26,39,68,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  /* HEADER */
+  .app-header {
+    background: var(--navy);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-bottom: 3px solid var(--gold);
+  }
+  .castle-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+  }
+  .app-header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.7rem;
+    line-height: 1.2;
+  }
+  .app-header p {
+    color: rgba(240,215,140,0.65);
+    font-size: 0.85rem;
+    font-weight: 300;
+    margin-top: 0.2rem;
+  }
+  /* MAIN NAV */
+  .main-nav {
+    background: var(--navy-light);
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    padding: 0 1rem;
+  }
+  .main-nav button {
+    background: none;
+    border: none;
+    color: rgba(240,215,140,0.65);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.9rem 1.2rem;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .main-nav button:hover { color: var(--gold-light); }
+  .main-nav button.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+  /* CONTENT AREA */
+  .content { padding: 1.5rem 2rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+  /* SECTION HEADING */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-bottom: 1.5rem;
+  }
+  /* PARK TABS */
+  .park-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .park-tab {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 0.45rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .park-tab:hover { border-color: var(--gold); color: var(--gold-dark); }
+  .park-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--gold-light);
+  }
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--card-bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .filter-bar label { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
+  .filter-bar select, .filter-bar input[type="text"] {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.4rem 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    background: var(--cream);
+    color: var(--text);
+    min-width: 150px;
+  }
+  .filter-bar input[type="text"] { min-width: 200px; }
+  /* RESTAURANT GRID */
+  .restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+  .restaurant-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    transition: box-shadow 0.2s;
+  }
+  .restaurant-card:hover { box-shadow: var(--shadow); }
+  .r-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .r-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .badge {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .badge-table {
+    background: #FFF8E7;
+    color: #8B6914;
+    border: 1px solid #E8C850;
+  }
+  .badge-counter {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border: 1px solid #81C784;
+  }
+  .badge-snack {
+    background: #FFF0F0;
+    color: #C0392B;
+    border: 1px solid #EF9A9A;
+  }
+  .badge-bar {
+    background: #EEF2FF;
+    color: #3949AB;
+    border: 1px solid #9FA8DA;
+  }
+  .badge-character {
+    background: #FCE4EC;
+    color: #C2185B;
+    border: 1px solid #F48FB1;
+  }
+  .famous-items {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--border);
+  }
+  .famous-label {
+    font-size: 0.72rem;
+    color: var(--gold-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+  .famous-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .famous-list li {
+    background: var(--cream-dark);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .add-item-row {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.4rem;
+  }
+  .add-item-row input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.78rem;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+  }
+  .add-item-row button {
+    background: var(--navy);
+    color: var(--gold-light);
+    border: none;
+    border-radius: 6px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .add-item-row button:hover { background: var(--navy-light); }
+  .custom-item {
+    background: #E8F5E9 !important;
+    color: #2E7D32 !important;
+    font-style: italic;
+  }
+  .remove-item {
+    cursor: pointer;
+    margin-left: 3px;
+    color: var(--text-light);
+    font-size: 0.7rem;
+  }
+  .remove-item:hover { color: var(--red); }
+  /* HOURS SECTION */
+  .hours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .park-hours-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .phc-header {
+    background: var(--navy);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .phc-header .park-emoji { font-size: 1.3rem; }
+  .phc-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 0.95rem;
+  }
+  .phc-body { padding: 0.75rem 1rem; }
+  .day-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 0.83rem;
+  }
+  .day-row:last-child { border-bottom: none; }
+  .day-name { color: var(--text-muted); font-weight: 500; }
+  .day-hours { color: var(--navy); font-weight: 600; }
+  .closed-label { color: var(--text-light); font-style: italic; }
+  /* SHOWS SECTION */
+  .shows-container { margin-top: 1rem; }
+  .show-park-section { margin-bottom: 2rem; }
+  .show-park-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .show-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 0.75rem;
+  }
+  .show-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .show-card h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .show-type-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .type-fireworks { background: #1A2744; color: #F0D78C; }
+  .type-parade { background: #FCE4EC; color: #C2185B; }
+  .type-show { background: #E8F5E9; color: #2E7D32; }
+  .type-entertainment { background: #EEF2FF; color: #3949AB; }
+  .show-times {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .show-times strong { color: var(--text); font-weight: 500; }
+  .show-note {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 0.4rem;
+  }
+  /* RESORT GROUPS */
+  .resort-group-header {
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .resort-group-header:hover { background: #E8E0D0; }
+  .resort-group-content { margin-bottom: 1.5rem; }
+  /* DATE PICKER */
+  .date-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .date-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .date-btn:hover, .date-btn.active {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+  }
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.78rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  /* Count badges */
+  .count-badge {
+    background: var(--cream-dark);
+    color: var(--text-muted);
+    border-radius: 10px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    margin-left: 0.4rem;
+  }
+  .resort-count {
+    font-size: 0.8rem;
+    color: var(--text-light);
+  }
+  /* MUST DO */
+  .mustdo-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 0.22rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-muted);
+    transition: all 0.18s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .mustdo-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+  .mustdo-btn.active {
+    background: #FFF8E7;
+    border-color: var(--gold);
+    color: var(--gold-dark);
+  }
+  .restaurant-card.is-mustdo {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #FFFDF5 0%, #FFFFFF 100%);
+  }
+  .mustdo-star { font-size: 0.85rem; }
+  /* EDITABLE HOURS */
+  .edit-hours-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.72rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-muted);
+    transition: all 0.18s;
+  }
+  .edit-hours-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .hours-input {
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    background: #FFFDF5;
+    color: var(--navy);
+    font-weight: 600;
+    width: 180px;
+  }
+  .hours-input:focus { outline: none; box-shadow: 0 0 0 2px rgba(201,168,76,0.3); }
+  .save-hours-btn {
+    background: var(--navy);
+    color: var(--gold-light);
+    border: none;
+    border-radius: 5px;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.72rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+  .custom-hour { color: var(--teal) !important; }
+  /* EDITABLE SHOW TIMES */
+  .show-time-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.3rem;
+    flex-wrap: wrap;
+  }
+  .show-time-label { font-weight: 500; color: var(--text); font-size: 0.8rem; min-width: 95px; }
+  .show-time-val { font-size: 0.8rem; color: var(--text-muted); flex: 1; }
+  .edit-show-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+    transition: all 0.15s;
+  }
+  .edit-show-btn:hover { background: var(--cream-dark); color: var(--navy); }
+  .show-time-input {
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    padding: 0.18rem 0.45rem;
+    font-size: 0.78rem;
+    font-family: 'DM Sans', sans-serif;
+    background: #FFFDF5;
+    color: var(--navy);
+    flex: 1;
+    min-width: 120px;
+  }
+  .show-time-input:focus { outline: none; box-shadow: 0 0 0 2px rgba(201,168,76,0.3); }
+  .custom-time { color: var(--teal); font-style: italic; }
+  /* CALENDAR */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .cal-day-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .cal-day-card:hover { box-shadow: var(--shadow); }
+  .cal-day-header {
+    background: var(--navy);
+    padding: 0.65rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cal-day-date {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1rem;
+  }
+  .cal-day-dow {
+    font-size: 0.75rem;
+    color: rgba(240,215,140,0.65);
+    font-weight: 300;
+  }
+  .cal-day-body { padding: 0.75rem 1rem 1rem; }
+  .cal-section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    margin: 0.5rem 0 0.3rem;
+  }
+  .cal-section-label:first-child { margin-top: 0; }
+  .cal-park-hours {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
+  .cal-park-name { font-weight: 500; color: var(--navy); }
+  .cal-restaurant-list { list-style: none; margin-bottom: 0.4rem; }
+  .cal-restaurant-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.28rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    background: #FFF8E7;
+    border: 1px solid rgba(201,168,76,0.3);
+    margin-bottom: 0.3rem;
+  }
+  .cal-r-name { color: var(--navy); font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cal-r-type { font-size: 0.68rem; color: var(--text-light); flex-shrink: 0; }
+  .cal-r-remove {
+    cursor: pointer;
+    color: var(--text-light);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    padding: 0.1rem;
+    border-radius: 3px;
+  }
+  .cal-r-remove:hover { color: var(--red); background: var(--red-light); }
+  .cal-notes-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.78rem;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    resize: vertical;
+    min-height: 48px;
+    margin-top: 0.3rem;
+  }
+  .cal-notes-input:focus { outline: none; border-color: var(--gold); }
+  .add-to-day-btn {
+    width: 100%;
+    margin-top: 0.6rem;
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: 7px;
+    padding: 0.4rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-light);
+    transition: all 0.18s;
+  }
+  .add-to-day-btn:hover { border-color: var(--gold); color: var(--gold-dark); background: #FFFDF5; }
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,39,68,0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 1.5rem;
+    max-width: 500px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 40px rgba(26,39,68,0.25);
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .modal-search {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--card-bg);
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .modal-search:focus { outline: none; border-color: var(--gold); }
+  .modal-results { list-style: none; max-height: 300px; overflow-y: auto; }
+  .modal-result-item {
+    padding: 0.5rem 0.75rem;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    transition: background 0.15s;
+  }
+  .modal-result-item:hover { background: var(--cream-dark); }
+  .modal-r-name { font-size: 0.85rem; color: var(--navy); font-weight: 500; }
+  .modal-r-loc { font-size: 0.72rem; color: var(--text-light); }
+  .modal-close {
+    float: right;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    line-height: 1;
+    padding: 0;
+    margin-top: -0.25rem;
+  }
+  .modal-close:hover { color: var(--navy); }
+  /* MUST DO tab filter */
+  .mustdo-count-chip {
+    display: inline-flex;
+    align-items: center;
+    background: #FFF8E7;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--gold-dark);
+    gap: 0.4rem;
+  }
+  /* MUST-DO ITEM NOTES */
+  .mdi-card {
+    background: #FFFDF5;
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 9px;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+  .mdi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .mdi-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .mdi-items-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.45rem;
+  }
+  .mdi-item {
+    background: var(--cream-dark);
+    border-radius: 4px;
+    padding: 0.18rem 0.5rem;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .mdi-item.is-custom {
+    background: #E8F5E9;
+    color: #2E7D32;
+    font-style: italic;
+  }
+  .mdi-item-remove {
+    cursor: pointer;
+    font-size: 0.65rem;
+    color: var(--text-light);
+    line-height: 1;
+  }
+  .mdi-item-remove:hover { color: var(--red); }
+  .mdi-add-row {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .mdi-add-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.76rem;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+  }
+  .mdi-add-input:focus { outline: none; border-color: var(--gold); }
+  .mdi-add-btn {
+    background: var(--navy);
+    color: var(--gold-light);
+    border: none;
+    border-radius: 5px;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.74rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+  .mdi-add-btn:hover { background: var(--navy-light); }
+  /* CAL MUST-DO DROPDOWN */
+  .cal-mustdo-select {
+    width: 100%;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 7px;
+    padding: 0.4rem 0.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    background: #FFFDF5;
+    color: var(--text);
+    cursor: pointer;
+    margin-top: 0.3rem;
+  }
+  .cal-mustdo-select:focus { outline: none; border-color: var(--gold); }
+
+  /* PARK PICKER */
+  .day-park-select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0.4rem 0.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    background: var(--card-bg);
+    color: var(--text);
+    cursor: pointer;
+    margin-top: 0.3rem;
+    font-weight: 500;
+  }
+  .day-park-select:focus { outline: none; border-color: var(--gold); }
+  .park-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    margin-left: 0.35rem;
+    vertical-align: middle;
+  }
+  .park-pill-mk  { background: #E3EAFF; color: #1A2744; }
+  .park-pill-hs  { background: #FFF0D6; color: #7A4900; }
+  .park-pill-ep  { background: #E1F5EE; color: #0F5E3E; }
+  .park-pill-ak  { background: #FFF0E0; color: #7A3000; }
+  .park-pill-ds  { background: #F5E6FF; color: #5B0080; }
+  .park-pill-free{ background: #F1EFE8; color: #5F5E5A; }
+  /* SAVE / EXPORT TOOLBAR */
+  .save-toolbar {
+    background: var(--navy-light);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .save-toolbar-label {
+    font-size: 0.75rem;
+    color: rgba(240,215,140,0.55);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-right: 0.25rem;
+  }
+  .toolbar-btn {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 6px;
+    padding: 0.35rem 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .toolbar-btn:hover {
+    background: rgba(201,168,76,0.25);
+    border-color: var(--gold);
+  }
+  .toolbar-btn.danger {
+    border-color: rgba(192,57,43,0.4);
+    color: #F1948A;
+    background: rgba(192,57,43,0.08);
+  }
+  .toolbar-btn.danger:hover { background: rgba(192,57,43,0.18); }
+  .toolbar-saved-note {
+    font-size: 0.72rem;
+    color: rgba(240,215,140,0.4);
+    margin-left: auto;
+  }
+  /* Responsive */
+  @media (max-width: 640px) {
+    .content { padding: 1rem; }
+    .app-header { padding: 1rem; }
+    .restaurant-grid { grid-template-columns: 1fr; }
+    .cal-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="castle-icon">🏰</div>
+  <div>
+    <h1>Walt Disney World Trip Planner</h1>
+    <p>May 16 – 30, 2026 &nbsp;·&nbsp; Restaurants, Hours & Entertainment</p>
+  </div>
+</div>
+
+<div class="save-toolbar">
+  <span class="save-toolbar-label">💾 Your Data</span>
+  <button class="toolbar-btn" onclick="exportData()">⬇️ Export Backup</button>
+  <label class="toolbar-btn" style="cursor:pointer;">
+    ⬆️ Import Backup
+    <input type="file" accept=".json" onchange="importData(event)" style="display:none;">
+  </label>
+  <button class="toolbar-btn danger" onclick="confirmClearAll()">🗑️ Clear All Data</button>
+  <span class="toolbar-saved-note" id="savedNote">Data auto-saves to this browser</span>
+</div>
+
+<nav class="main-nav">
+  <button class="active" onclick="showSection('restaurants')">🍽️ Restaurants & Snacks</button>
+  <button onclick="showSection('mustdo')">⭐ Must Do List</button>
+  <button onclick="showSection('calendar')">📅 Trip Calendar</button>
+  <button onclick="showSection('hours')">🕐 Park Hours</button>
+  <button onclick="showSection('shows')">✨ Shows & Entertainment</button>
+</nav>
+
+<div class="modal-overlay" id="addRestModal">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+      <div class="modal-title">Add to <span id="modalDayLabel"></span></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <input class="modal-search" type="text" id="modalSearch" placeholder="Search all restaurants..." oninput="filterModalResults()">
+    <ul class="modal-results" id="modalResults"></ul>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ==================== RESTAURANTS SECTION ==================== -->
+  <div id="restaurants" class="section active">
+    <h2 class="section-title">Dining Guide</h2>
+    <p class="section-subtitle">All restaurants, quick service, snacks & bars across Walt Disney World. Click + to add your own must-try items.</p>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#C9A84C"></div>Table Service (Reservation)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#2E7D32"></div>Counter / Quick Service</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#C0392B"></div>Snack / Cart</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#3949AB"></div>Bar / Lounge</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#C2185B"></div>Character Dining</div>
+    </div>
+
+    <div class="park-tabs" id="restaurantParkTabs">
+      <button class="park-tab active" onclick="showRestaurantPark('mk')">🏰 Magic Kingdom</button>
+      <button class="park-tab" onclick="showRestaurantPark('hs')">🎬 Hollywood Studios</button>
+      <button class="park-tab" onclick="showRestaurantPark('epcot')">🌍 EPCOT</button>
+      <button class="park-tab" onclick="showRestaurantPark('ak')">🦁 Animal Kingdom</button>
+      <button class="park-tab" onclick="showRestaurantPark('ds')">🛍️ Disney Springs</button>
+      <button class="park-tab" onclick="showRestaurantPark('resorts')">🏨 Disney Resorts</button>
+    </div>
+
+    <div class="filter-bar">
+      <label>Type:</label>
+      <select id="typeFilter" onchange="applyFilters()">
+        <option value="all">All Types</option>
+        <option value="table">Table Service</option>
+        <option value="counter">Counter Service</option>
+        <option value="snack">Snack / Cart</option>
+        <option value="bar">Bar / Lounge</option>
+        <option value="character">Character Dining</option>
+      </select>
+      <label>Search:</label>
+      <input type="text" id="searchFilter" placeholder="Search restaurants..." oninput="applyFilters()">
+    </div>
+
+    <div id="restaurantContent"></div>
+  </div>
+
+  <!-- ==================== MUST DO SECTION ==================== -->
+  <div id="mustdo" class="section">
+    <h2 class="section-title">Must Do List</h2>
+    <p class="section-subtitle">Restaurants and dining experiences you've starred. Star any restaurant from the Dining Guide tab.</p>
+    <div id="mustdoContent"></div>
+  </div>
+
+  <!-- ==================== CALENDAR SECTION ==================== -->
+  <div id="calendar" class="section">
+    <h2 class="section-title">Trip Calendar</h2>
+    <p class="section-subtitle">May 16 – 30, 2026 · Plan your dining day by day. Add restaurants and notes to each day.</p>
+    <div id="calendarContent"></div>
+  </div>
+
+  <!-- ==================== HOURS SECTION ==================== -->
+  <div id="hours" class="section">
+    <h2 class="section-title">Park Hours</h2>
+    <p class="section-subtitle">May 16 – 30, 2026. Click the pencil icon next to any time to edit it with confirmed hours.</p>
+
+    <div id="hoursContent"></div>
+  </div>
+
+  <!-- ==================== SHOWS SECTION ==================== -->
+  <div id="shows" class="section">
+    <h2 class="section-title">Shows, Parades & Fireworks</h2>
+    <p class="section-subtitle">Entertainment schedule for May 16–30, 2026. Times are typical — confirm via My Disney Experience app.</p>
+    <div id="showsContent"></div>
+  </div>
+
+</div>
+
+<script>
+// ==================== DATA ====================
+
+const restaurants = {
+  mk: [
+    { name: "Be Our Guest Restaurant", type: "table", loc: "Magic Kingdom", famous: ["Grey Stuff (it's delicious!)", "The Braised Pork", "French Onion Soup", "Master's Cupcake"] },
+    { name: "Cinderella's Royal Table", type: "character", loc: "Magic Kingdom", famous: ["Character Meet & Greet Breakfast", "Filet Mignon", "Poached Shrimp", "Cinderella's Glass Slipper Dessert"] },
+    { name: "Liberty Tree Tavern", type: "table", loc: "Magic Kingdom", famous: ["All-you-care-to-enjoy Turkey Feast", "Rotisserie Chicken", "Pot Roast", "Oven-Roasted Turkey Platter"] },
+    { name: "The Crystal Palace", type: "character", loc: "Magic Kingdom", famous: ["Pooh character breakfast", "Buffet-style brunch", "Winnie the Pooh waffles"] },
+    { name: "Tony's Town Square Restaurant", type: "table", loc: "Magic Kingdom", famous: ["Chicken Parmesan", "Chicken Marsala", "Spaghetti and Meatballs"] },
+    { name: "The Plaza Restaurant", type: "table", loc: "Magic Kingdom", famous: ["Plaza Club Sandwich", "Hot Dogs", "Milkshakes"] },
+    { name: "Jungle Navigation Co. Ltd. Skipper Canteen", type: "table", loc: "Magic Kingdom", famous: ["Falls Family Falafel", "Noodle Dish from the Jungle", "Schweitzer Slush"] },
+    { name: "Pinocchio Village Haus", type: "table", loc: "Magic Kingdom", famous: ["Flatbreads & Pizza", "Penne Pasta", "Italian Sausage"] },
+    { name: "Casey's Corner", type: "counter", loc: "Magic Kingdom", famous: ["Corn Dog Nuggets", "Hot Dogs", "Loaded Corn Dogs"] },
+    { name: "Columbia Harbour House", type: "counter", loc: "Magic Kingdom", famous: ["Clam Chowder Bread Bowl", "Lobster Roll", "Fried Fish & Shrimp"] },
+    { name: "Pecos Bill Tall Tale Inn and Cafe", type: "counter", loc: "Magic Kingdom", famous: ["Taco Bowl", "Loaded Nachos", "Cheeseburger"] },
+    { name: "Cosmic Ray's Starlight Cafe", type: "counter", loc: "Magic Kingdom", famous: ["Rotisserie Chicken", "Burgers", "Sonic Entertainment while dining"] },
+    { name: "Tortuga Tavern", type: "counter", loc: "Magic Kingdom", famous: ["Jack Sparrow-themed seating", "Turkey Legs (seasonal)"] },
+    { name: "Tomorrowland Terrace Restaurant", type: "counter", loc: "Magic Kingdom", famous: ["Seasonal food events", "Fireworks viewing area"] },
+    { name: "The Diamond Horseshoe", type: "counter", loc: "Magic Kingdom", famous: ["Beef Stew", "Pot Roast"] },
+    { name: "Storybook Treats", type: "snack", loc: "Magic Kingdom", famous: ["Soft Serve Ice Cream", "Sundaes", "Mickey Bars"] },
+    { name: "Aloha Isle", type: "snack", loc: "Magic Kingdom", famous: ["Dole Whip Float", "Dole Whip Soft Serve", "ICONIC Disney snack!"] },
+    { name: "Main Street Bakery", type: "snack", loc: "Magic Kingdom", famous: ["Starbucks Coffee", "Cinnamon Roll", "Mickey Waffles (morning)"] },
+    { name: "Gaston's Tavern", type: "snack", loc: "Magic Kingdom", famous: ["LeFou's Brew (non-alcoholic)", "Cinnamon Roll (MASSIVE)", "Pork Shank"] },
+    { name: "Cheshire Cafe", type: "snack", loc: "Magic Kingdom", famous: ["Specialty Teas", "Cheshire Cat Tail pastry", "Frozen Lemonade"] },
+    { name: "Sunshine Tree Terrace", type: "snack", loc: "Magic Kingdom", famous: ["Citrus Swirl", "Orange Cream Slush"] },
+    { name: "Sleepy Hollow", type: "snack", loc: "Magic Kingdom", famous: ["Funnel Cake", "Waffle Sandwiches", "Fresh Fruit Waffle"] },
+    { name: "The Friar's Nook", type: "snack", loc: "Magic Kingdom", famous: ["Loaded Tater Tots", "Bratwurst", "Potato Twisters"] },
+    { name: "Auntie Gravity's Galactic Goodies", type: "snack", loc: "Magic Kingdom", famous: ["Smoothies", "Floats", "Space-themed beverages"] },
+    { name: "Plaza Ice Cream Parlor", type: "snack", loc: "Magic Kingdom", famous: ["Hand-scooped ice cream", "Hot Fudge Sundae", "Banana Splits"] },
+    { name: "Golden Oak Outpost", type: "snack", loc: "Magic Kingdom", famous: ["Waffle Fries", "Chicken Nuggets"] },
+    { name: "Liberty Square Market", type: "snack", loc: "Magic Kingdom", famous: ["Fresh Fruit", "Caramel Apples"] },
+    { name: "Cool Ship", type: "snack", loc: "Magic Kingdom", famous: ["TRON-themed", "Specialty beverages"] },
+    { name: "The Lunching Pad", type: "snack", loc: "Magic Kingdom", famous: ["Cream Cheese Pretzel", "Specialty Beverages"] },
+    { name: "The Beak and Barrel", type: "bar", loc: "Magic Kingdom", famous: ["Specialty cocktails", "New Fantasyland bar"] },
+    { name: "Westward Ho", type: "snack", loc: "Magic Kingdom", famous: ["Corn Dog Nuggets", "Fresh Fruit"] },
+    { name: "Energy Bytes", type: "snack", loc: "Magic Kingdom", famous: ["Healthy snacks"] },
+    { name: "Prince Eric's Village Market", type: "snack", loc: "Magic Kingdom", famous: ["Fresh fruit", "Pre-packaged snacks"] },
+    { name: "Aunt Polly's", type: "counter", loc: "Magic Kingdom", famous: ["Tom Sawyer Island", "Lemonade & snacks"] },
+  ],
+  hs: [
+    { name: "50's Prime Time Cafe", type: "table", loc: "Hollywood Studios", famous: ["Meatloaf with Mashed Potatoes", "Fried Chicken", "Peanut Butter & Jelly Milkshake"] },
+    { name: "Hollywood and Vine", type: "character", loc: "Hollywood Studios", famous: ["Disney Junior character lunch/dinner", "Seasonal character breakfast"] },
+    { name: "Mama Melrose's Ristorante Italiano", type: "table", loc: "Hollywood Studios", famous: ["Flatbread Pizza", "Chicken Parmesan", "Tiramisu"] },
+    { name: "Sci-Fi Dine-In Theater Restaurant", type: "table", loc: "Hollywood Studios", famous: ["Burgers", "Milkshakes", "Unique drive-in movie experience"] },
+    { name: "The Hollywood Brown Derby", type: "table", loc: "Hollywood Studios", famous: ["Brown Derby Cobb Salad", "Grapefruit Cake", "Pan-Seared Salmon"] },
+    { name: "Roundup Rodeo BBQ", type: "table", loc: "Hollywood Studios", famous: ["Toy Story themed buffet", "BBQ Ribs", "Smoked Brisket"] },
+    { name: "Oga's Cantina", type: "bar", loc: "Hollywood Studios", famous: ["Fuzzy Tauntaun", "Outer Rim cocktail", "Blue Milk"] },
+    { name: "BaseLine Tap House", type: "bar", loc: "Hollywood Studios", famous: ["California craft beers", "Specialty cocktails"] },
+    { name: "The Hollywood Brown Derby Lounge", type: "bar", loc: "Hollywood Studios", famous: ["Signature cocktails", "Small plates"] },
+    { name: "Tune-In Lounge", type: "bar", loc: "Hollywood Studios", famous: ["Milkshake cocktails", "Connected to 50's Prime Time"] },
+    { name: "ABC Commissary", type: "counter", loc: "Hollywood Studios", famous: ["Burgers", "Plant-based options"] },
+    { name: "Backlot Express", type: "counter", loc: "Hollywood Studios", famous: ["Burgers", "Hot Dogs"] },
+    { name: "Catalina Eddie's", type: "counter", loc: "Hollywood Studios", famous: ["Pizza", "Caesar Salad", "Calzone"] },
+    { name: "Docking Bay 7 Food and Cargo", type: "counter", loc: "Hollywood Studios", famous: ["Smoked Kaadu Pork Ribs", "Felucian Garden Spread (plant-based)", "Fried Endorian Tip-Yip (chicken)"] },
+    { name: "Fairfax Fare", type: "counter", loc: "Hollywood Studios", famous: ["Hot Dogs", "BBQ Pulled Pork Sandwich", "Chili Cheese Fries"] },
+    { name: "PizzeRizzo", type: "counter", loc: "Hollywood Studios", famous: ["Pizza", "Pasta", "Muppets theming"] },
+    { name: "Rosie's All American Cafe", type: "counter", loc: "Hollywood Studios", famous: ["Chicken Strips", "Plant-based Burger"] },
+    { name: "Woody's Lunch Box", type: "counter", loc: "Hollywood Studios", famous: ["Totchos (tater tot nachos)", "Lunch Box Tart", "Grilled Cheese"] },
+    { name: "Dockside Diner", type: "counter", loc: "Hollywood Studios", famous: ["Hot Dogs", "Nachos", "Slushies"] },
+    { name: "Ronto Roasters", type: "snack", loc: "Hollywood Studios", famous: ["Ronto Wrap (MUST TRY)", "Spit-roasted pork", "Nuna Turkey Jerky"] },
+    { name: "Milk Stand", type: "snack", loc: "Hollywood Studios", famous: ["Blue Milk", "Green Milk", "Star Wars inspired drinks"] },
+    { name: "Kat Saka's Kettle", type: "snack", loc: "Hollywood Studios", famous: ["Outpost Mix popcorn", "Seasonal kettle corn flavors"] },
+    { name: "Hollywood Scoops", type: "snack", loc: "Hollywood Studios", famous: ["Waffle Cones", "Hand-scooped ice cream"] },
+    { name: "The Trolley Car Cafe", type: "snack", loc: "Hollywood Studios", famous: ["Starbucks", "Frappuccinos", "Pastries"] },
+    { name: "Anaheim Produce", type: "snack", loc: "Hollywood Studios", famous: ["Fresh Fruit", "Smoothies"] },
+    { name: "KRNR The Rock Station", type: "snack", loc: "Hollywood Studios", famous: ["Specialty beverages", "Snacks"] },
+    { name: "Popcorn and Snacks", type: "snack", loc: "Hollywood Studios", famous: ["Popcorn", "Mickey bars", "Churros"] },
+    { name: "Epic Eats", type: "snack", loc: "Hollywood Studios", famous: ["Snacks and beverages"] },
+    { name: "Market", type: "snack", loc: "Hollywood Studios", famous: ["Galaxy's Edge specialty items"] },
+  ],
+  epcot: [
+    { name: "Space 220", type: "table", loc: "EPCOT", famous: ["Astronaut Ice Cream", "Cosmic tasting menu", "Universe of Energy cocktail"] },
+    { name: "Akershus Royal Banquet Hall", type: "character", loc: "EPCOT", famous: ["Norwegian Princess character buffet", "Salmon dishes", "Kjøttkaker (meatballs)"] },
+    { name: "Biergarten Restaurant", type: "table", loc: "EPCOT", famous: ["German buffet", "Bratwurst", "Pretzels", "German beer"] },
+    { name: "Chefs de France", type: "table", loc: "EPCOT", famous: ["Croque Monsieur", "Beef Bourguignon", "Crème Brûlée"] },
+    { name: "Coral Reef Restaurant", type: "table", loc: "EPCOT", famous: ["Aquarium views", "Mahi Mahi", "Lobster Bisque"] },
+    { name: "Garden Grill Restaurant", type: "character", loc: "EPCOT", famous: ["Chip 'n' Dale character dining", "Rotating restaurant", "Farm-to-table ingredients"] },
+    { name: "La Creperie de Paris", type: "table", loc: "EPCOT", famous: ["Sweet & savory crepes", "Galettes", "Sparkling cider"] },
+    { name: "La Hacienda de San Angel", type: "table", loc: "EPCOT", famous: ["Tableside guacamole", "Enchiladas", "Margaritas"] },
+    { name: "Le Cellier Steakhouse", type: "table", loc: "EPCOT", famous: ["Canadian Cheddar Cheese Soup", "Le Cellier Wild Mushroom Beef Filet", "Pretzel Bread"] },
+    { name: "Monsieur Paul", type: "table", loc: "EPCOT", famous: ["French haute cuisine", "Duck Confit", "Soufflé"] },
+    { name: "Nine Dragons Restaurant", type: "table", loc: "EPCOT", famous: ["Wonton Soup", "Kung Pao Shrimp", "Char Siu Pork"] },
+    { name: "Restaurant Marrakesh", type: "table", loc: "EPCOT", famous: ["Lamb Shank Tagine", "Couscous", "Bastilla"] },
+    { name: "Rose and Crown Pub and Dining Room", type: "table", loc: "EPCOT", famous: ["Fish & Chips", "British Ales", "Shepherd's Pie"] },
+    { name: "San Angel Inn Restaurante", type: "table", loc: "EPCOT", famous: ["Mole Enchiladas", "Margaritas", "Carne Asada"] },
+    { name: "Spice Road Table", type: "table", loc: "EPCOT", famous: ["Mediterranean small plates", "Waterfront view"] },
+    { name: "Takumi-Tei", type: "table", loc: "EPCOT", famous: ["Omakase-style Japanese", "Wagyu Beef", "Sashimi"] },
+    { name: "Teppan Edo", type: "table", loc: "EPCOT", famous: ["Teppanyaki cooking", "Shrimp & Steak"] },
+    { name: "Tokyo Dining", type: "table", loc: "EPCOT", famous: ["Sushi", "Teriyaki", "Tempura"] },
+    { name: "Tutto Italia Ristorante", type: "table", loc: "EPCOT", famous: ["Risotto", "Osso Buco", "Tiramisù"] },
+    { name: "Via Napoli Ristorante e Pizzeria", type: "table", loc: "EPCOT", famous: ["Neapolitan Pizza", "Imported Italian ingredients"] },
+    { name: "Connections Eatery", type: "counter", loc: "EPCOT", famous: ["Main EPCOT food court", "International flavors"] },
+    { name: "Sunshine Seasons", type: "counter", loc: "EPCOT", famous: ["Rotisserie Chicken", "Asian Noodle Bowl", "Sandwiches"] },
+    { name: "Regal Eagle Smokehouse: Craft Drafts & Barbecue", type: "counter", loc: "EPCOT", famous: ["Smoked Brisket", "Pulled Pork", "Mac & Cheese"] },
+    { name: "Lotus Blossom Cafe", type: "counter", loc: "EPCOT", famous: ["Orange Chicken", "Egg Rolls", "Pot Stickers"] },
+    { name: "Katsura Grill", type: "counter", loc: "EPCOT", famous: ["Sushi rolls", "Udon"] },
+    { name: "Tangierine Café: Flavors of the Medina", type: "counter", loc: "EPCOT", famous: ["Chicken Shawarma", "Hummus platter", "Lamb wrap"] },
+    { name: "Sommerfest", type: "counter", loc: "EPCOT", famous: ["Bratwurst", "Schnitzel", "Strudel"] },
+    { name: "Kringla Bakeri Og Kafe", type: "snack", loc: "EPCOT", famous: ["School Bread (MUST TRY)", "Lefse", "Rice Cream"] },
+    { name: "Les Halles Boulangerie Patisserie", type: "snack", loc: "EPCOT", famous: ["French Baguette", "Croissants", "Éclairs"] },
+    { name: "La Cantina de San Angel", type: "snack", loc: "EPCOT", famous: ["Fish Tacos", "Nachos", "Frozen Margarita"] },
+    { name: "Yorkshire County Fish Shop", type: "snack", loc: "EPCOT", famous: ["Fish & Chips", "British classic"] },
+    { name: "Gelateria Toscana", type: "snack", loc: "EPCOT", famous: ["Authentic Italian gelato", "Cannoli"] },
+    { name: "Choza de Margarita", type: "bar", loc: "EPCOT", famous: ["Margaritas", "Mexico Pavilion bar"] },
+    { name: "La Cava del Tequila", type: "bar", loc: "EPCOT", famous: ["Tequila flights", "Specialty margaritas"] },
+    { name: "Block and Hans", type: "bar", loc: "EPCOT", famous: ["Craft beers", "American Showcase"] },
+    { name: "Tutto Gusto Wine Cellar", type: "bar", loc: "EPCOT", famous: ["Italian wines", "Small plates"] },
+    { name: "Crepes A Emporter at La Creperie de Paris", type: "snack", loc: "EPCOT", famous: ["Takeaway crepes", "Sweet & savory"] },
+    { name: "Funnel Cake", type: "snack", loc: "EPCOT", famous: ["Classic funnel cakes", "Seasonal toppings"] },
+    { name: "L'Artisan des Glaces", type: "snack", loc: "EPCOT", famous: ["Ice cream & sorbet", "French flavors"] },
+    { name: "Refreshment Port", type: "snack", loc: "EPCOT", famous: ["Loaded Tots", "Canadian Cheddar Cheese Soup"] },
+    { name: "Kabuki Cafe", type: "snack", loc: "EPCOT", famous: ["Kakigori (shaved ice)", "Frozen Sashimi (popsicle)"] },
+    { name: "Joy of Tea", type: "snack", loc: "EPCOT", famous: ["Bubble Tea", "Hong Kong Milk Tea", "Spring Rolls"] },
+    { name: "Fife and Drum Tavern", type: "snack", loc: "EPCOT", famous: ["Turkey Legs", "Frozen Lemonade"] },
+    { name: "Promenade Refreshments", type: "snack", loc: "EPCOT", famous: ["Popcorn", "Pretzels"] },
+    { name: "GEO-82", type: "counter", loc: "EPCOT", famous: ["World Celebration pavilion", "Sandwiches and bowls"] },
+    { name: "The Land Cart", type: "snack", loc: "EPCOT", famous: ["Fresh-grown produce from The Land greenhouses"] },
+  ],
+  ak: [
+    { name: "Tiffins", type: "table", loc: "Animal Kingdom", famous: ["Sustainable fish", "Durban Chicken Curry", "Iced Lavender Lemonade"] },
+    { name: "Rainforest Cafe at Animal Kingdom", type: "table", loc: "Animal Kingdom", famous: ["Volcano dessert", "Lava Nachos", "Jungle Safari Chicken"] },
+    { name: "Tusker House Restaurant", type: "character", loc: "Animal Kingdom", famous: ["Donald's Safari Breakfast", "African-inspired buffet", "Bobotie"] },
+    { name: "Yak and Yeti Restaurant", type: "table", loc: "Animal Kingdom", famous: ["Crispy Honey Chicken", "Ahi Tuna Nachos", "Mango Pie"] },
+    { name: "Restaurantosaurus", type: "counter", loc: "Animal Kingdom", famous: ["Burgers", "Hot Dogs", "Dino-themed seating"] },
+    { name: "Satu'li Canteen", type: "counter", loc: "Animal Kingdom", famous: ["Cheeseburger Steamed Pods", "Blueberry Cheesecake", "Build-your-own bowls"] },
+    { name: "Flame Tree Barbecue", type: "counter", loc: "Animal Kingdom", famous: ["Smoked Ribs", "Pulled Pork", "Waterfront seating"] },
+    { name: "Pizzafari", type: "counter", loc: "Animal Kingdom", famous: ["Pizza", "Wings", "Pasta Salad"] },
+    { name: "Harambe Market", type: "counter", loc: "Animal Kingdom", famous: ["Ribs & Chicken", "Maize Mealie Pap"] },
+    { name: "Yak and Yeti Local Food Cafes", type: "counter", loc: "Animal Kingdom", famous: ["Kobe Beef Burger", "Teriyaki Beef Bowl"] },
+    { name: "Pongu Pongu", type: "snack", loc: "Animal Kingdom", famous: ["Night Blossom (MUST TRY)", "Pongu Lumpia (pineapple cream cheese egg roll)"] },
+    { name: "Harambe Fruit Market", type: "snack", loc: "Animal Kingdom", famous: ["Fresh Fruit", "African Market theming"] },
+    { name: "Kusafiri Coffee Shop and Bakery", type: "snack", loc: "Animal Kingdom", famous: ["Pastries", "Coffee", "African sweets"] },
+    { name: "Anandapur Ice Cream Truck", type: "snack", loc: "Animal Kingdom", famous: ["Ice cream bars", "Floats"] },
+    { name: "Tamu Tamu Refreshments", type: "snack", loc: "Animal Kingdom", famous: ["Dole Whip (Animal Kingdom version)"] },
+    { name: "The Smiling Crocodile", type: "snack", loc: "Animal Kingdom", famous: ["Snacks", "Beverages"] },
+    { name: "Isle of Java", type: "snack", loc: "Animal Kingdom", famous: ["Coffee", "Hot beverages"] },
+    { name: "Terra Treats", type: "snack", loc: "Animal Kingdom", famous: ["Plant-based & allergy-friendly snacks"] },
+    { name: "Trilo-Bites", type: "snack", loc: "Animal Kingdom", famous: ["Chicken nuggets", "Snacks near DinoLand"] },
+    { name: "Creature Comforts", type: "snack", loc: "Animal Kingdom", famous: ["Starbucks", "Coffee", "Pastries"] },
+    { name: "Dawa Bar", type: "bar", loc: "Animal Kingdom", famous: ["African-inspired cocktails", "Beer"] },
+    { name: "Nomad Lounge", type: "bar", loc: "Animal Kingdom", famous: ["Craft cocktails", "Tiger Tail cocktail", "Adventurous small plates"] },
+    { name: "Thirsty River Bar and Trek Snacks", type: "bar", loc: "Animal Kingdom", famous: ["Beverages near Expedition Everest"] },
+    { name: "Eight Spoon Cafe", type: "snack", loc: "Animal Kingdom", famous: ["Mac & Cheese"] },
+    { name: "Dino Diner", type: "snack", loc: "Animal Kingdom", famous: ["Dino-shaped items"] },
+  ],
+  ds: [
+    { name: "The BOATHOUSE", type: "table", loc: "Disney Springs", famous: ["Fresh Seafood", "Amphicar tours", "Lobster"] },
+    { name: "Morimoto Asia", type: "table", loc: "Disney Springs", famous: ["Peking Duck", "Pork Belly Bao", "Rock Shrimp Tempura"] },
+    { name: "STK Orlando", type: "table", loc: "Disney Springs", famous: ["Premium steaks", "Parmesan Truffle Fries"] },
+    { name: "Paddlefish", type: "table", loc: "Disney Springs", famous: ["Fresh Seafood", "Lobster Mac & Cheese"] },
+    { name: "Terralina Crafted Italian", type: "table", loc: "Disney Springs", famous: ["Wood-fired pizza", "Burrata", "Tiramisu"] },
+    { name: "Chef Art Smith's Homecomin'", type: "table", loc: "Disney Springs", famous: ["Hummingbird Cake", "Fried Chicken", "Mashed Potato Bar"] },
+    { name: "Raglan Road Irish Pub", type: "table", loc: "Disney Springs", famous: ["Fish & Chips", "Irish Beef Stew", "Live Irish music"] },
+    { name: "Jaleo by Jose Andres", type: "table", loc: "Disney Springs", famous: ["Patatas Bravas", "Pan con Tomate", "Spanish tapas"] },
+    { name: "The Edison", type: "table", loc: "Disney Springs", famous: ["Art Deco atmosphere", "Signature cocktails", "Lobster Bisque"] },
+    { name: "Maria and Enzo's Ristorante", type: "table", loc: "Disney Springs", famous: ["Italian classics", "Cacio e Pepe"] },
+    { name: "Summer House on the Lake", type: "table", loc: "Disney Springs", famous: ["Coastal California cuisine", "Lakefront views"] },
+    { name: "Wolfgang Puck Bar and Grill", type: "table", loc: "Disney Springs", famous: ["Wood-roasted pizza", "Pan-roasted Chicken"] },
+    { name: "Planet Hollywood Observatory", type: "table", loc: "Disney Springs", famous: ["Movie memorabilia", "Burgers", "Hollywood Fries"] },
+    { name: "T-REX", type: "table", loc: "Disney Springs", famous: ["Themed dinosaur experience", "Kids favorite"] },
+    { name: "Rainforest Cafe at Disney Springs Marketplace", type: "table", loc: "Disney Springs", famous: ["Volcano dessert", "Safari-themed dining"] },
+    { name: "House of Blues Restaurant and Bar", type: "table", loc: "Disney Springs", famous: ["Gospel Brunch", "Live music", "BBQ"] },
+    { name: "City Works Eatery and Pour House", type: "table", loc: "Disney Springs", famous: ["Craft beers (90+ taps)", "Burgers"] },
+    { name: "Splitsville Luxury Lanes", type: "table", loc: "Disney Springs", famous: ["Sushi", "Pizza", "Bowling lanes and dining combo"] },
+    { name: "Paradiso 37", type: "table", loc: "Disney Springs", famous: ["Latin-inspired food", "Margaritas"] },
+    { name: "Frontera Cocina", type: "table", loc: "Disney Springs", famous: ["Rick Bayless Chicago Mexican food", "Guacamole"] },
+    { name: "eet by Maneet Chauhan", type: "table", loc: "Disney Springs", famous: ["Global Street Food", "Indian-inspired dishes"] },
+    { name: "AMC Dine-In Theatre / MacGUFFINS", type: "bar", loc: "Disney Springs", famous: ["Dine-in movie experience", "Full bar service"] },
+    { name: "Jock Lindsey's Hangar Bar", type: "bar", loc: "Disney Springs", famous: ["Indiana Jones themed bar", "Adventurous cocktails"] },
+    { name: "Enzo's Hideaway Tunnel Bar", type: "bar", loc: "Disney Springs", famous: ["Italian-inspired cocktails", "Prohibition feel"] },
+    { name: "Wine Bar George", type: "bar", loc: "Disney Springs", famous: ["100+ wines by the glass", "Charcuterie"] },
+    { name: "Dockside Margaritas", type: "bar", loc: "Disney Springs", famous: ["Lakeside margaritas", "Frozen drinks"] },
+    { name: "YeSake", type: "bar", loc: "Disney Springs", famous: ["Sake cocktails", "Asian-inspired beverages"] },
+    { name: "Gideon's Bakehouse", type: "snack", loc: "Disney Springs", famous: ["Giant cookies (MUST TRY)", "Lines are LONG — worth it!"] },
+    { name: "Amorette's Patisserie", type: "snack", loc: "Disney Springs", famous: ["Tiny castle cakes", "Macarons", "Elaborate pastries"] },
+    { name: "Everglazed Donuts and Cold Brew", type: "snack", loc: "Disney Springs", famous: ["Creative donut flavors", "Cold brew coffee"] },
+    { name: "Ghirardelli Soda Fountain", type: "snack", loc: "Disney Springs", famous: ["Hot fudge sundaes", "Gold Rush Split"] },
+    { name: "Salt and Straw at Disney Springs", type: "snack", loc: "Disney Springs", famous: ["Artisan ice cream", "Unique seasonal flavors"] },
+    { name: "Sprinkles", type: "snack", loc: "Disney Springs", famous: ["Cupcake ATM", "Red Velvet Cupcake"] },
+    { name: "Vivoli il Gelato", type: "snack", loc: "Disney Springs", famous: ["Authentic Florentine gelato", "Since 1929"] },
+    { name: "D-Luxe Burger", type: "counter", loc: "Disney Springs", famous: ["Texas Brisket Burger", "Mac & Cheese Burger"] },
+    { name: "Earl of Sandwich", type: "counter", loc: "Disney Springs", famous: ["Holiday Turkey Sandwich", "Quick & affordable"] },
+    { name: "Chicken Guy!", type: "counter", loc: "Disney Springs", famous: ["Crispy chicken tenders", "40+ sauces"] },
+    { name: "Blaze Fast-Fire'd Pizza", type: "counter", loc: "Disney Springs", famous: ["Build-your-own pizza", "Fast-fire'd in 3 minutes"] },
+    { name: "The Polite Pig", type: "counter", loc: "Disney Springs", famous: ["Smoked meats", "Smoked Wings"] },
+    { name: "The Daily Poutine", type: "snack", loc: "Disney Springs", famous: ["Canadian poutine", "Classic gravy poutine"] },
+    { name: "Morimoto Asia Street Food", type: "snack", loc: "Disney Springs", famous: ["Dumplings", "Bao", "Quick Asian bites"] },
+    { name: "Swirls on the Water", type: "snack", loc: "Disney Springs", famous: ["Soft serve ice cream", "Specialty floats"] },
+    { name: "Pizza Ponte", type: "snack", loc: "Disney Springs", famous: ["Roman-style pizza al taglio"] },
+    { name: "Sunshine Churros at Disney Springs Marketplace", type: "snack", loc: "Disney Springs", famous: ["Churros", "Specialty dipping sauces"] },
+    { name: "Wetzel's Pretzels at Disney Springs Marketplace", type: "snack", loc: "Disney Springs", famous: ["Bavarian pretzels", "Cinnamon bites"] },
+    { name: "Joffrey's Coffee and Tea Company", type: "snack", loc: "Disney Springs", famous: ["Official Disney coffee partner", "Specialty lattes"] },
+  ],
+  resorts: [
+    { name: "Boma – Flavors of Africa", type: "table", loc: "Animal Kingdom Lodge", resort: "Animal Kingdom Lodge", famous: ["African buffet breakfast & dinner", "Bobotie", "Watermelon Rind Salad"] },
+    { name: "Jiko – The Cooking Place", type: "table", loc: "Animal Kingdom Lodge", resort: "Animal Kingdom Lodge", famous: ["Mealie Pap Stack", "Oak-grilled Filet", "South African wine list"] },
+    { name: "Sanaa", type: "table", loc: "Animal Kingdom Lodge", resort: "Animal Kingdom Lodge", famous: ["Bread Service (MUST ORDER)", "Naan bread with chutneys", "Savanna views"] },
+    { name: "The Mara", type: "counter", loc: "Animal Kingdom Lodge", resort: "Animal Kingdom Lodge", famous: ["Breakfast items", "Flatbreads", "24-hour food court"] },
+    { name: "Sanaa Lounge", type: "bar", loc: "Animal Kingdom Lodge", resort: "Animal Kingdom Lodge", famous: ["Cocktails with savanna views"] },
+    { name: "Maji Pool Bar", type: "bar", loc: "Animal Kingdom Lodge", resort: "Animal Kingdom Lodge", famous: ["Pool bar drinks"] },
+    { name: "Uzima Springs Pool Bar", type: "bar", loc: "Animal Kingdom Lodge", resort: "Animal Kingdom Lodge", famous: ["Pool cocktails"] },
+    { name: "Victoria Falls Lounge", type: "bar", loc: "Animal Kingdom Lodge", resort: "Animal Kingdom Lodge", famous: ["Overlooking Boma", "Cocktails and mocktails"] },
+    { name: "Victoria and Albert's", type: "table", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Disney's most prestigious restaurant", "7-course tasting menu", "Chef's Table experience"] },
+    { name: "Narcoossee's", type: "table", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Fresh seafood", "Seven Seas Lagoon views", "Lobster"] },
+    { name: "Citricos", type: "table", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Mediterranean-inspired cuisine", "Citrus Lamb Chops"] },
+    { name: "Grand Floridian Cafe", type: "table", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Classic American cuisine", "Lobster Benedict"] },
+    { name: "1900 Park Fare", type: "character", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Cinderella character breakfast", "The Big Cheese dinner with Minnie"] },
+    { name: "Garden View Tea Room", type: "table", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Afternoon tea", "Finger sandwiches"] },
+    { name: "Perfectly Princess Tea Party", type: "character", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Princess Aurora character appearance", "Tea party for children"] },
+    { name: "Gasparilla Grill and Games", type: "counter", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Late night food option", "Burgers"] },
+    { name: "Enchanted Rose", type: "bar", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Beauty and the Beast theming", "Rose Gold Old-Fashioned"] },
+    { name: "Wonderland Tea Party", type: "character", loc: "Grand Floridian", resort: "Grand Floridian", famous: ["Alice in Wonderland themed"] },
+    { name: "California Grill", type: "table", loc: "Contemporary", resort: "Contemporary", famous: ["Top of the Contemporary", "Sushi", "Magic Kingdom fireworks views"] },
+    { name: "Chef Mickey's Buffet", type: "character", loc: "Contemporary", resort: "Contemporary", famous: ["Mickey & friends character buffet", "Mickey waffles"] },
+    { name: "Steakhouse 71", type: "table", loc: "Contemporary", resort: "Contemporary", famous: ["1971-inspired steakhouse", "Onion Ring Tower", "Prime Rib"] },
+    { name: "Contempo Cafe", type: "counter", loc: "Contemporary", resort: "Contemporary", famous: ["Quick meals with monorail views"] },
+    { name: "Steakhouse 71 Lounge", type: "bar", loc: "Contemporary", resort: "Contemporary", famous: ["Craft cocktails", "Fireworks viewing deck"] },
+    { name: "Ohana", type: "table", loc: "Polynesian", resort: "Polynesian", famous: ["Family-style feast", "Noodles", "Bread pudding"] },
+    { name: "Ohana's Best Friends Breakfast featuring Lilo and Stitch", type: "character", loc: "Polynesian", resort: "Polynesian", famous: ["Lilo & Stitch character breakfast", "Mickey waffles"] },
+    { name: "Kona Cafe", type: "table", loc: "Polynesian", resort: "Polynesian", famous: ["Tonga Toast (MUST TRY)", "Kona Coffee", "Big Kahuna Breakfast"] },
+    { name: "Spirit of Aloha Dinner Show at Luau Cove", type: "table", loc: "Polynesian", resort: "Polynesian", famous: ["Polynesian luau experience", "Hula & fire dancing"] },
+    { name: "Trader Sam's Grog Grotto", type: "bar", loc: "Polynesian", resort: "Polynesian", famous: ["Interactive themed bar", "HippopotoMai-Tai"] },
+    { name: "Tambu Lounge", type: "bar", loc: "Polynesian", resort: "Polynesian", famous: ["Lapu Lapu cocktail in pineapple"] },
+    { name: "Capt. Cook's", type: "counter", loc: "Polynesian", resort: "Polynesian", famous: ["Tonga Toast (MUST TRY)", "Open 24 hours"] },
+    { name: "Pineapple Lanai", type: "snack", loc: "Polynesian", resort: "Polynesian", famous: ["Dole Whip", "Tropical frozen treats"] },
+    { name: "Artist Point", type: "character", loc: "Wilderness Lodge", resort: "Wilderness Lodge", famous: ["Snow White character dinner", "Pacific Northwest-inspired"] },
+    { name: "Whispering Canyon Cafe", type: "table", loc: "Wilderness Lodge", resort: "Wilderness Lodge", famous: ["All-you-care-to-eat skillets", "Cowboy-style interactive servers"] },
+    { name: "Geyser Point Bar and Grill", type: "table", loc: "Wilderness Lodge", resort: "Wilderness Lodge", famous: ["Waterfront dining", "Bison Burger", "Craft beers"] },
+    { name: "Roaring Fork", type: "counter", loc: "Wilderness Lodge", resort: "Wilderness Lodge", famous: ["Quick service breakfast & lunch"] },
+    { name: "Territory Lounge", type: "bar", loc: "Wilderness Lodge", resort: "Wilderness Lodge", famous: ["Specialty cocktails"] },
+    { name: "Flying Fish", type: "table", loc: "Boardwalk", resort: "Boardwalk", famous: ["Oak-fired fish", "Potato-Wrapped Snapper"] },
+    { name: "Trattoria al Forno", type: "table", loc: "Boardwalk", resort: "Boardwalk", famous: ["Tangled character breakfast", "Italian dinner", "Osso Buco"] },
+    { name: "The Cake Bake Shop", type: "table", loc: "Boardwalk", resort: "Boardwalk", famous: ["Whimsical bakery theme", "Afternoon tea"] },
+    { name: "ESPN Club", type: "table", loc: "Boardwalk", resort: "Boardwalk", famous: ["Sports bar experience", "Chicken Wings"] },
+    { name: "AbracadaBAR", type: "bar", loc: "Boardwalk", resort: "Boardwalk", famous: ["Magic-themed cocktail bar", "Disappearing acts cocktails"] },
+    { name: "BoardWalk Deli", type: "counter", loc: "Boardwalk", resort: "Boardwalk", famous: ["NY-style deli sandwiches", "Reuben"] },
+    { name: "BoardWalk Pizza Window", type: "snack", loc: "Boardwalk", resort: "Boardwalk", famous: ["Late-night pizza slices"] },
+    { name: "Cape May Cafe", type: "character", loc: "Beach Club", resort: "Beach Club", famous: ["Mickey & friends beach party breakfast", "Seafood buffet dinner"] },
+    { name: "Beaches and Cream Soda Shop", type: "table", loc: "Yacht & Beach Club", resort: "Yacht & Beach Club", famous: ["Kitchen Sink Sundae (for 4!)", "1950s soda shop vibe"] },
+    { name: "Yachtsman Steakhouse", type: "table", loc: "Yacht Club", resort: "Yacht & Beach Club", famous: ["Prime steaks", "Dry-aged beef"] },
+    { name: "Ale and Compass", type: "table", loc: "Yacht Club", resort: "Yacht & Beach Club", famous: ["New England-inspired", "Clam Chowder"] },
+    { name: "Hurricane Hanna's Waterside Bar and Grill", type: "bar", loc: "Yacht & Beach Club", resort: "Yacht & Beach Club", famous: ["Poolside bar", "Tropical cocktails"] },
+    { name: "Sebastian's Bistro", type: "table", loc: "Caribbean Beach", resort: "Caribbean Beach", famous: ["Caribbean-inspired cuisine", "Jerk Chicken", "Plantains"] },
+    { name: "Centertown Market", type: "counter", loc: "Caribbean Beach", resort: "Caribbean Beach", famous: ["Main food court", "Caribbean-themed items"] },
+    { name: "The Turf Club Bar and Grill", type: "table", loc: "Saratoga Springs", resort: "Saratoga Springs", famous: ["Horse racing themed", "Filet Mignon", "Craft beers"] },
+    { name: "The Artist's Palette", type: "counter", loc: "Saratoga Springs", resort: "Saratoga Springs", famous: ["Main food court"] },
+    { name: "Olivia's Cafe", type: "table", loc: "Old Key West", resort: "Old Key West", famous: ["Key Lime Pie (best on property!)", "Conch Fritters"] },
+    { name: "Gurgling Suitcase", type: "bar", loc: "Old Key West", resort: "Old Key West", famous: ["Signature Sangria", "Margaritas"] },
+    { name: "Boatwright's Dining Hall", type: "table", loc: "Port Orleans Riverside", resort: "Port Orleans", famous: ["Jambalaya", "Muffuletta Sandwich"] },
+    { name: "Sassagoula Floatworks and Food Factory", type: "counter", loc: "Port Orleans French Quarter", resort: "Port Orleans", famous: ["Beignets (MUST TRY)", "Café au lait"] },
+    { name: "River Roost", type: "bar", loc: "Port Orleans Riverside", resort: "Port Orleans", famous: ["Yehaa Bob Jackson live entertainment"] },
+    { name: "Topolino's Terrace", type: "character", loc: "Riviera Resort", resort: "Riviera Resort", famous: ["Mickey & friends character breakfast", "Rooftop restaurant", "Best breakfast character experience 2025-2026"] },
+    { name: "Primo Piatto", type: "counter", loc: "Riviera Resort", resort: "Riviera Resort", famous: ["European quick service", "Croque Monsieur"] },
+    { name: "Hoop-Dee-Doo Musical Revue", type: "character", loc: "Fort Wilderness", resort: "Fort Wilderness", famous: ["Longest-running dinner show at Disney", "BBQ Ribs", "Strawberry Shortcake"] },
+    { name: "Trail's End Restaurant", type: "table", loc: "Fort Wilderness", resort: "Fort Wilderness", famous: ["All-you-care-to-eat buffet", "Best value buffet on property"] },
+    { name: "Toledo – Tapas, Steak & Seafood", type: "table", loc: "Coronado Springs", resort: "Coronado Springs", famous: ["Rooftop restaurant", "Spanish tapas"] },
+    { name: "Maya Grill", type: "table", loc: "Coronado Springs", resort: "Coronado Springs", famous: ["Latin-inspired cuisine", "Margaritas"] },
+    { name: "Three Bridges Bar and Grill", type: "bar", loc: "Coronado Springs", resort: "Coronado Springs", famous: ["Over the lake on bridges", "Specialty cocktails"] },
+    { name: "Shula's Steak House", type: "table", loc: "Swan/Dolphin", resort: "Swan/Dolphin", famous: ["NFL-themed steakhouse", "Don Shula's 48-oz porterhouse"] },
+    { name: "Todd English's bluezoo", type: "table", loc: "Swan/Dolphin", resort: "Swan/Dolphin", famous: ["Nautical-inspired seafood", "Whole roasted fish"] },
+    { name: "Il Mulino", type: "table", loc: "Swan", resort: "Swan/Dolphin", famous: ["Italian cuisine", "Homemade pasta"] },
+    { name: "Garden Grove", type: "character", loc: "Swan", resort: "Swan/Dolphin", famous: ["Character breakfast/brunch", "Garden greenhouse atmosphere"] },
+  ]
+};
+
+// Flat list of all restaurants for search
+function getAllRestaurants() {
+  const all = [];
+  const seen = new Set();
+  Object.entries(restaurants).forEach(([parkKey, list]) => {
+    list.forEach((r, i) => {
+      const key = parkKey + '_' + i;
+      if (!seen.has(r.name)) {
+        seen.add(r.name);
+        all.push({ ...r, key, parkKey });
+      }
+    });
+  });
+  return all;
+}
+
+const parkHours = {
+  "Magic Kingdom": {
+    emoji: "🏰",
+    note: "Early Entry 8:30am for Disney resort guests.",
+    dates: {
+      "Sat 5/16": "9:00am – 11:00pm",
+      "Sun 5/17": "9:00am – 11:00pm",
+      "Mon 5/18": "9:00am – 10:00pm",
+      "Tue 5/19": "9:00am – 10:00pm",
+      "Wed 5/20": "9:00am – 10:00pm",
+      "Thu 5/21": "9:00am – 11:00pm",
+      "Fri 5/22": "9:00am – 10:00pm",
+      "Sat 5/23": "9:00am – 11:00pm",
+      "Sun 5/24": "8:00am – Midnight",
+      "Mon 5/25": "9:00am – 10:00pm",
+      "Tue 5/26": "9:00am – 11:00pm",
+      "Wed 5/27": "9:00am – 10:00pm",
+      "Thu 5/28": "9:00am – 10:00pm",
+      "Fri 5/29": "9:00am – 10:00pm",
+      "Sat 5/30": "9:00am – 11:00pm"
+    }
+  },
+  "EPCOT": {
+    emoji: "🌍",
+    note: "Early Entry 8:30am for Disney resort guests.",
+    dates: {
+      "Sat 5/16": "9:00am – 9:00pm",
+      "Sun 5/17": "9:00am – 9:00pm",
+      "Mon 5/18": "9:00am – 9:00pm",
+      "Tue 5/19": "9:00am – 9:00pm",
+      "Wed 5/20": "9:00am – 9:00pm",
+      "Thu 5/21": "9:00am – 9:00pm",
+      "Fri 5/22": "9:00am – 9:00pm",
+      "Sat 5/23": "9:00am – 10:00pm",
+      "Sun 5/24": "9:00am – 10:00pm",
+      "Mon 5/25": "9:00am – 9:00pm",
+      "Tue 5/26": "9:00am – 9:00pm",
+      "Wed 5/27": "9:00am – 9:00pm",
+      "Thu 5/28": "9:00am – 9:00pm",
+      "Fri 5/29": "9:00am – 9:00pm",
+      "Sat 5/30": "9:00am – 10:00pm"
+    }
+  },
+  "Hollywood Studios": {
+    emoji: "🎬",
+    note: "Early Entry 8:30am for Disney resort guests.",
+    dates: {
+      "Sat 5/16": "9:00am – 9:00pm",
+      "Sun 5/17": "9:00am – 10:00pm",
+      "Mon 5/18": "9:00am – 8:00pm",
+      "Tue 5/19": "9:00am – 8:00pm",
+      "Wed 5/20": "9:00am – 8:00pm",
+      "Thu 5/21": "9:00am – 9:00pm",
+      "Fri 5/22": "9:00am – 8:00pm",
+      "Sat 5/23": "9:00am – 9:00pm",
+      "Sun 5/24": "9:00am – 10:00pm",
+      "Mon 5/25": "9:00am – 9:00pm",
+      "Tue 5/26": "9:00am – 9:00pm",
+      "Wed 5/27": "9:00am – 8:00pm",
+      "Thu 5/28": "9:00am – 8:00pm",
+      "Fri 5/29": "9:00am – 8:00pm",
+      "Sat 5/30": "9:00am – 9:00pm"
+    }
+  },
+  "Animal Kingdom": {
+    emoji: "🦁",
+    note: "Early Entry 8:30am for Disney resort guests. Animals are most active in the morning!",
+    dates: {
+      "Sat 5/16": "8:00am – 8:00pm",
+      "Sun 5/17": "8:00am – 8:00pm",
+      "Mon 5/18": "8:00am – 7:00pm",
+      "Tue 5/19": "8:00am – 7:00pm",
+      "Wed 5/20": "8:00am – 7:00pm",
+      "Thu 5/21": "8:00am – 8:00pm",
+      "Fri 5/22": "8:00am – 7:00pm",
+      "Sat 5/23": "8:00am – 8:00pm",
+      "Sun 5/24": "8:00am – 8:00pm",
+      "Mon 5/25": "8:00am – 8:00pm",
+      "Tue 5/26": "8:00am – 8:00pm",
+      "Wed 5/27": "8:00am – 7:00pm",
+      "Thu 5/28": "8:00am – 7:00pm",
+      "Fri 5/29": "8:00am – 7:00pm",
+      "Sat 5/30": "8:00am – 8:00pm"
+    }
+  }
+};
+
+const showsData = [
+  { park: "Magic Kingdom", emoji: "🏰", shows: [
+    { name: "Disney Enchantment (Fireworks)", type: "fireworks", times: { typical: "9:00pm nightly" }, note: "Best viewed from Main Street U.S.A. or the Hub." },
+    { name: "Festival of Fantasy Parade", type: "parade", times: { typical: "3:00pm daily", alternate: "12:00pm on select days" }, note: "Arrive 30–45 min early for a good spot." },
+    { name: "Mickey's Magical Friendship Faire", type: "show", times: { typical: "10:30am, 12:00pm, 2:00pm, 4:30pm, 5:30pm" }, note: "Five shows daily on the Cinderella Castle Forecourt Stage." },
+    { name: "Move It! Shake It! MousekeDance It! Street Party", type: "show", times: { typical: "11:30am, 1:30pm, 4:00pm (select days)" }, note: "Interactive street party on Main Street U.S.A." },
+    { name: "Main Street Trolley Shows", type: "entertainment", times: { typical: "Multiple times throughout the day, approx. every 45 minutes" }, note: "Brief performances at the top of Main Street U.S.A." },
+  ]},
+  { park: "EPCOT", emoji: "🌍", shows: [
+    { name: "EPCOT Forever (Fireworks)", type: "fireworks", times: { typical: "9:00pm (Fri/Sat), select evenings 8:30pm–9:00pm" }, note: "Best viewed from the World Showcase Lagoon promenade." },
+    { name: "Voices of Liberty", type: "show", times: { typical: "11:00am, 1:00pm, 3:00pm, 5:00pm at American Adventure Rotunda" }, note: "A cappella group performing American patriotic and Disney songs." },
+    { name: "Mariachi Cobre (Mexico Pavilion)", type: "entertainment", times: { typical: "Multiple performances throughout the day, approx. every 2 hours" }, note: "Live mariachi music in the Mexico Pavilion plaza." },
+    { name: "Matsuriza Taiko Drummers (Japan Pavilion)", type: "entertainment", times: { typical: "Multiple performances daily" }, note: "Traditional Japanese Taiko drumming outside Japan Pavilion." },
+    { name: "EPCOT Flower & Garden Festival", type: "entertainment", times: { typical: "Festival typically runs through late May — check schedule" }, note: "Topiaries and outdoor kitchens throughout World Showcase!" },
+  ]},
+  { park: "Hollywood Studios", emoji: "🎬", shows: [
+    { name: "Fantasmic!", type: "fireworks", times: { typical: "9:00pm (one show nightly)", weekends: "8:30pm & 10:00pm Fri/Sat" }, note: "Lightning Lane highly recommended! Arrive 45+ min early without LL." },
+    { name: "Indiana Jones Epic Stunt Spectacular", type: "show", times: { typical: "11:00am, 1:00pm, 3:00pm, 5:00pm daily" }, note: "Live-action stunt show — a Hollywood Studios classic." },
+    { name: "Beauty and the Beast – Live on Stage", type: "show", times: { typical: "11:30am, 1:00pm, 2:30pm, 4:00pm, 5:00pm daily" }, note: "Broadway-style live musical at Theater of the Stars." },
+    { name: "For the First Time in Forever: A Frozen Sing-Along", type: "show", times: { typical: "12:45pm, 1:45pm, 2:45pm, 3:45pm, 4:45pm, 5:45pm daily" }, note: "Sing-along show with Anna & Elsa appearances." },
+    { name: "Star Wars: A Galaxy Far, Far Away (Stage Show)", type: "show", times: { typical: "12:30pm, 3:30pm, 6:30pm daily" }, note: "Live show featuring iconic Star Wars characters." },
+    { name: "Symphony in the Stars (Star Wars Fireworks)", type: "fireworks", times: { typical: "Select nights — check My Disney Experience app" }, note: "Star Wars-themed fireworks. Usually runs Thursday–Saturday." },
+  ]},
+  { park: "Animal Kingdom", emoji: "🦁", shows: [
+    { name: "Rivers of Light: We Are One", type: "fireworks", times: { typical: "8:00pm (select evenings, not every night)" }, note: "Nighttime spectacular on the Discovery River." },
+    { name: "Festival of the Lion King", type: "show", times: { typical: "10:00am, 11:00am, 12:00pm, 1:00pm, 2:00pm, 3:00pm, 4:00pm, 5:00pm" }, note: "One of the best shows at any Disney park! Book Lightning Lane." },
+    { name: "Finding Nemo: The Big Blue... and Beyond!", type: "show", times: { typical: "12:00pm, 1:30pm, 3:00pm, 4:30pm daily" }, note: "Musical stage production at Theater in the Wild." },
+    { name: "Up! A Great Bird Adventure", type: "show", times: { typical: "11:30am, 1:30pm, 3:30pm daily" }, note: "Live bird show featuring Russell and Dug from Up." },
+    { name: "Tam Tam Drummers of Harambe", type: "entertainment", times: { typical: "Multiple times daily in Harambe village area" }, note: "Live African drum performances." },
+  ]}
+];
+
+// ==================== STATE ====================
+let currentPark = 'mk';
+let customItems = {};
+let mustDo = new Set();
+let calendarData = {};
+let dayParks = {};
+let mustDoItems = {};
+let customHours = {};
+let customShowTimes = {};
+let editingHour = null;
+let editingShow = null;
+let modalTargetDay = null;
+
+const STORAGE_KEY = 'wdw_planner_2026';
+
+// ==================== PERSISTENCE ====================
+
+function getStateSnapshot() {
+  return {
+    customItems,
+    mustDo: Array.from(mustDo),
+    calendarData,
+    dayParks,
+    mustDoItems,
+    customHours,
+    customShowTimes,
+    savedAt: new Date().toISOString()
+  };
+}
+
+function applyStateSnapshot(snap) {
+  if (!snap) return;
+  customItems     = snap.customItems     || {};
+  mustDo          = new Set(snap.mustDo  || []);
+  calendarData    = snap.calendarData    || {};
+  dayParks        = snap.dayParks        || {};
+  mustDoItems     = snap.mustDoItems     || {};
+  customHours     = snap.customHours     || {};
+  customShowTimes = snap.customShowTimes || {};
+}
+
+function saveToStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(getStateSnapshot()));
+  } catch(e) {
+    console.warn('localStorage save failed:', e);
+  }
+}
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      applyStateSnapshot(JSON.parse(raw));
+      return true;
+    }
+  } catch(e) {
+    console.warn('localStorage load failed:', e);
+  }
+  return false;
+}
+
+function exportData() {
+  const snap = getStateSnapshot();
+  const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const date = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).replace(/,? /g,'-');
+  a.href = url;
+  a.download = 'disney-planner-backup-' + date + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('✅ Backup downloaded!');
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const snap = JSON.parse(e.target.result);
+      if (!snap.savedAt) throw new Error('Not a valid planner backup');
+      applyStateSnapshot(snap);
+      saveToStorage();
+      refreshAllViews();
+      const d = new Date(snap.savedAt).toLocaleString();
+      showToast('✅ Data restored from backup saved ' + d);
+    } catch(err) {
+      showToast('❌ Could not read file: ' + err.message, true);
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function refreshAllViews() {
+  renderRestaurants();
+  const active = document.querySelector('.section.active');
+  if (!active) return;
+  const id = active.id;
+  if (id === 'mustdo')   renderMustDo();
+  if (id === 'calendar') renderCalendar();
+  if (id === 'hours')    renderHours();
+  if (id === 'shows')    renderShows();
+}
+
+function showToast(msg, isError) {
+  let toast = document.getElementById('snackbar');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'snackbar';
+    toast.style.cssText = 'position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:var(--gold-light);padding:0.65rem 1.25rem;border-radius:8px;font-size:0.85rem;font-family:"DM Sans",sans-serif;font-weight:500;box-shadow:0 4px 20px rgba(0,0,0,0.25);transition:transform 0.3s ease;z-index:9999;white-space:nowrap;';
+    document.body.appendChild(toast);
+  }
+  if (isError) toast.style.background = '#7A1F1F';
+  else toast.style.background = 'var(--navy)';
+  toast.textContent = msg;
+  toast.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => { toast.style.transform = 'translateX(-50%) translateY(80px)'; }, 3000);
+}
+
+// Auto-save wrapper — call after any state mutation
+function autosave() {
+  saveToStorage();
+  const note = document.getElementById('savedNote');
+  if (note) {
+    const t = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    note.textContent = '✓ Saved ' + t;
+    note.style.color = 'rgba(144,238,144,0.7)';
+    clearTimeout(note._t);
+    note._t = setTimeout(() => {
+      note.textContent = 'Data auto-saves to this browser';
+      note.style.color = '';
+    }, 3000);
+  }
+}
+
+function confirmClearAll() {
+  const modal = document.createElement('div');
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(26,39,68,0.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;';
+  modal.innerHTML = `<div style="background:var(--cream);border-radius:14px;padding:1.75rem;max-width:380px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,0.3);">
+    <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:0.75rem;font-size:1.15rem;">Clear all saved data?</h3>
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.25rem;line-height:1.6;">This will permanently delete all your starred restaurants, calendar plans, notes, confirmed hours, and custom items. <strong>Export a backup first if you want to keep your data.</strong></p>
+    <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+      <button onclick="this.closest('div[style]').remove()" style="background:none;border:1px solid var(--border);border-radius:7px;padding:0.5rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;cursor:pointer;color:var(--text-muted);">Cancel</button>
+      <button onclick="clearAllData();this.closest('div[style]').remove();" style="background:#7A1F1F;border:none;border-radius:7px;padding:0.5rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;cursor:pointer;color:#fff;font-weight:500;">Yes, clear everything</button>
+    </div>
+  </div>`;
+  document.body.appendChild(modal);
+}
+
+function clearAllData() {
+  customItems = {};
+  mustDo = new Set();
+  calendarData = {};
+  dayParks = {};
+  mustDoItems = {};
+  customHours = {};
+  customShowTimes = {};
+  localStorage.removeItem(STORAGE_KEY);
+  refreshAllViews();
+  showToast('🗑️ All data cleared');
+}
+
+const TRIP_DAYS = [
+  { label: "Sat, May 16", short: "May 16", dow: "Saturday", dateKey: "Sat 5/16" },
+  { label: "Sun, May 17", short: "May 17", dow: "Sunday",   dateKey: "Sun 5/17" },
+  { label: "Mon, May 18", short: "May 18", dow: "Monday",   dateKey: "Mon 5/18" },
+  { label: "Tue, May 19", short: "May 19", dow: "Tuesday",  dateKey: "Tue 5/19" },
+  { label: "Wed, May 20", short: "May 20", dow: "Wednesday",dateKey: "Wed 5/20" },
+  { label: "Thu, May 21", short: "May 21", dow: "Thursday", dateKey: "Thu 5/21" },
+  { label: "Fri, May 22", short: "May 22", dow: "Friday",   dateKey: "Fri 5/22" },
+  { label: "Sat, May 23", short: "May 23", dow: "Saturday", dateKey: "Sat 5/23" },
+  { label: "Sun, May 24", short: "May 24", dow: "Sunday",   dateKey: "Sun 5/24" },
+  { label: "Mon, May 25", short: "May 25", dow: "Monday",   dateKey: "Mon 5/25" },
+  { label: "Tue, May 26", short: "May 26", dow: "Tuesday",  dateKey: "Tue 5/26" },
+  { label: "Wed, May 27", short: "May 27", dow: "Wednesday",dateKey: "Wed 5/27" },
+  { label: "Thu, May 28", short: "May 28", dow: "Thursday", dateKey: "Thu 5/28" },
+  { label: "Fri, May 29", short: "May 29", dow: "Friday",   dateKey: "Fri 5/29" },
+  { label: "Sat, May 30", short: "May 30", dow: "Saturday", dateKey: "Sat 5/30" },
+];
+
+const PARK_OPTIONS = [
+  { val: "",               label: "— Pick a destination —", emoji: "",   cls: "" },
+  { val: "Magic Kingdom",  label: "Magic Kingdom",           emoji: "🏰", cls: "park-pill-mk" },
+  { val: "Hollywood Studios", label: "Hollywood Studios",    emoji: "🎬", cls: "park-pill-hs" },
+  { val: "EPCOT",          label: "EPCOT",                   emoji: "🌍", cls: "park-pill-ep" },
+  { val: "Animal Kingdom", label: "Animal Kingdom",          emoji: "🦁", cls: "park-pill-ak" },
+  { val: "Disney Springs", label: "Disney Springs",          emoji: "🛍️", cls: "park-pill-ds" },
+  { val: "Free Day",       label: "Free Day / Resort Day",   emoji: "🏖️", cls: "park-pill-free" },
+];
+
+// ==================== SECTION NAV ====================
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.main-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'hours') renderHours();
+  if (name === 'shows') renderShows();
+  if (name === 'mustdo') renderMustDo();
+  if (name === 'calendar') renderCalendar();
+}
+
+function showRestaurantPark(park) {
+  currentPark = park;
+  document.querySelectorAll('.park-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('typeFilter').value = 'all';
+  document.getElementById('searchFilter').value = '';
+  renderRestaurants();
+}
+
+// ==================== HELPERS ====================
+function getTypeLabel(type) {
+  return { table: 'Table Service', counter: 'Counter Service', snack: 'Snack/Cart', bar: 'Bar/Lounge', character: 'Character Dining' }[type] || type;
+}
+function getBadgeClass(type) {
+  return { table: 'badge-table', counter: 'badge-counter', snack: 'badge-snack', bar: 'badge-bar', character: 'badge-character' }[type] || 'badge-counter';
+}
+
+// ==================== RESTAURANTS ====================
+function toggleMustDo(rName, btn) {
+  if (mustDo.has(rName)) {
+    mustDo.delete(rName);
+    btn.classList.remove('active');
+    btn.textContent = '☆ Must Do';
+  } else {
+    mustDo.add(rName);
+    btn.classList.add('active');
+    btn.textContent = '★ Must Do!';
+  }
+  // Update card border
+  const card = btn.closest('.restaurant-card');
+  if (card) card.classList.toggle('is-mustdo', mustDo.has(rName));
+  autosave();
+  const chip = document.getElementById('mustdoChip');
+  if (chip) chip.textContent = '★ ' + mustDo.size + ' saved';
+}
+
+function addCustomItem(restaurantKey, inputId) {
+  const input = document.getElementById(inputId);
+  const val = input.value.trim();
+  if (!val) return;
+  if (!customItems[restaurantKey]) customItems[restaurantKey] = [];
+  customItems[restaurantKey].push(val);
+  input.value = '';
+  autosave();
+  renderRestaurants();
+}
+
+function removeCustomItem(restaurantKey, idx) {
+  customItems[restaurantKey].splice(idx, 1);
+  autosave();
+  renderRestaurants();
+}
+
+function applyFilters() { renderRestaurants(); }
+
+function renderRestaurants() {
+  const typeFilter = document.getElementById('typeFilter').value;
+  const search = document.getElementById('searchFilter').value.toLowerCase();
+  const container = document.getElementById('restaurantContent');
+  if (currentPark === 'resorts') { renderResorts(container, typeFilter, search); return; }
+  const seen = new Set();
+  const list = (restaurants[currentPark] || []).filter(r => {
+    if (seen.has(r.name)) return false;
+    seen.add(r.name);
+    if (typeFilter !== 'all' && r.type !== typeFilter) return false;
+    if (search && !r.name.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  container.innerHTML = `<p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">${list.length} location${list.length !== 1?'s':''} shown</p>
+  <div class="restaurant-grid">${list.map((r,i) => restaurantCard(r, currentPark+'_'+i)).join('')}</div>`;
+}
+
+function restaurantCard(r, key) {
+  const custom = customItems[key] || [];
+  const isMd = mustDo.has(r.name);
+  const customHtml = custom.map((c,i) => `<li class="custom-item">${c} <span class="remove-item" onclick="removeCustomItem('${key}',${i})">✕</span></li>`).join('');
+  const famousHtml = (r.famous||[]).map(f=>`<li>${f}</li>`).join('') + customHtml;
+  const inputId = 'input_'+key.replace(/[^a-z0-9]/gi,'_');
+  return `<div class="restaurant-card${isMd?' is-mustdo':''}">
+    <div class="r-header">
+      <div class="r-name">${r.name}</div>
+      <div style="display:flex;gap:0.35rem;align-items:center;flex-shrink:0;">
+        <span class="badge ${getBadgeClass(r.type)}">${getTypeLabel(r.type)}</span>
+        <button class="mustdo-btn${isMd?' active':''}" onclick="toggleMustDo('${r.name.replace(/'/g,"\\'")}',this)">${isMd?'★ Must Do!':'☆ Must Do'}</button>
+      </div>
+    </div>
+    ${famousHtml?`<div class="famous-items"><div class="famous-label">⭐ Notable Items</div><ul class="famous-list">${famousHtml}</ul></div>`:''}
+    <div class="add-item-row">
+      <input id="${inputId}" type="text" placeholder="Add a must-try item..." onkeydown="if(event.key==='Enter')addCustomItem('${key}','${inputId}')">
+      <button onclick="addCustomItem('${key}','${inputId}')">+ Add</button>
+    </div>
+  </div>`;
+}
+
+function renderResorts(container, typeFilter, search) {
+  const groups = {};
+  (restaurants.resorts||[]).forEach((r,i) => {
+    const res = r.resort||'Other';
+    if (!groups[res]) groups[res] = [];
+    groups[res].push({...r, _idx:i});
+  });
+  let html = '';
+  let total = 0;
+  Object.entries(groups).forEach(([resort, items]) => {
+    const seen = new Set();
+    const unique = items.filter(r => {
+      if (seen.has(r.name)) return false; seen.add(r.name);
+      if (typeFilter !== 'all' && r.type !== typeFilter) return false;
+      if (search && !r.name.toLowerCase().includes(search)) return false;
+      return true;
+    });
+    if (!unique.length) return;
+    total += unique.length;
+    html += `<div class="resort-group-content">
+      <div class="resort-group-header"><span>🏨 ${resort}</span><span class="resort-count">${unique.length} location${unique.length!==1?'s':''}</span></div>
+      <div class="restaurant-grid">${unique.map(r=>restaurantCard(r,'resort_'+r._idx)).join('')}</div>
+    </div>`;
+  });
+  container.innerHTML = `<p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">${total} locations across all Disney Resorts</p>${html}`;
+}
+
+// ==================== MUST DO LIST ====================
+function renderMustDo() {
+  const container = document.getElementById('mustdoContent');
+  if (mustDo.size === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--text-muted);">
+      <div style="font-size:2.5rem;margin-bottom:0.75rem;">☆</div>
+      <p style="font-size:0.95rem;font-weight:500;margin-bottom:0.4rem;">No restaurants starred yet</p>
+      <p style="font-size:0.82rem;">Go to the Dining Guide tab and click <strong>☆ Must Do</strong> on any restaurant to save it here.</p>
+    </div>`;
+    return;
+  }
+  const all = getAllRestaurants().filter(r => mustDo.has(r.name));
+  // Group by location
+  const byLoc = {};
+  all.forEach(r => {
+    const loc = r.loc || 'Other';
+    if (!byLoc[loc]) byLoc[loc] = [];
+    byLoc[loc].push(r);
+  });
+  let html = `<div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+    <div class="mustdo-count-chip">★ ${mustDo.size} restaurant${mustDo.size!==1?'s':''} on your Must Do list</div>
+    <button onclick="clearAllMustDo()" style="background:none;border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.7rem;font-size:0.78rem;cursor:pointer;color:var(--text-muted);font-family:'DM Sans',sans-serif;">Clear all</button>
+  </div>`;
+  Object.entries(byLoc).forEach(([loc, items]) => {
+    html += `<div style="margin-bottom:1.75rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);margin-bottom:0.75rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">${loc}</h3>
+      <div class="restaurant-grid">${items.map((r,i) => {
+        const key = r.parkKey+'_'+i;
+        const custom = customItems[key]||[];
+        const famousHtml = (r.famous||[]).map(f=>`<li>${f}</li>`).join('') + custom.map((c,ci)=>`<li class="custom-item">${c}</li>`).join('');
+        const customMdi = mustDoItems[r.name] || [];
+        const customMdiHtml = customMdi.map((c, ci) =>
+          `<li class="mdi-item is-custom">${c}
+            <span class="mdi-item-remove" onclick="removeMdiItem('${r.name.replace(/'/g,"\\'")}',${ci})">✕</span>
+          </li>`
+        ).join('');
+        const mdiInputId = 'mdi_mustdo_' + r.name.replace(/[^a-z0-9]/gi,'_');
+        return `<div class="restaurant-card is-mustdo">
+          <div class="r-header">
+            <div class="r-name">${r.name}</div>
+            <div style="display:flex;gap:0.35rem;align-items:center;flex-shrink:0;">
+              <span class="badge ${getBadgeClass(r.type)}">${getTypeLabel(r.type)}</span>
+              <button class="mustdo-btn active" onclick="removeMustDo('${r.name.replace(/'/g,"\\'")}',this)">★ Must Do!</button>
+            </div>
+          </div>
+          ${famousHtml || customMdiHtml ? `<div class="famous-items">
+            <div class="famous-label">⭐ Items to Try</div>
+            <ul class="famous-list">${famousHtml}${customMdiHtml}</ul>
+          </div>` : ''}
+          <div class="mdi-add-row" style="margin-top:0.5rem;">
+            <input class="mdi-add-input" id="${mdiInputId}" type="text" placeholder="Add a specific item to try (e.g. Dole Whip)..."
+              onkeydown="if(event.key==='Enter')addMdiItem('${r.name.replace(/'/g,"\\'")}','${mdiInputId}')">
+            <button class="mdi-add-btn" onclick="addMdiItem('${r.name.replace(/'/g,"\\'")}','${mdiInputId}')">+ Try</button>
+          </div>
+        </div>`;
+      }).join('')}</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function removeMustDo(rName, btn) {
+  mustDo.delete(rName);
+  autosave();
+  renderMustDo();
+  renderRestaurants();
+}
+
+function clearAllMustDo() {
+  mustDo.clear();
+  autosave();
+  renderMustDo();
+  renderRestaurants();
+}
+
+// ==================== CALENDAR ====================
+function getParkHours(parkName, day) {
+  const data = parkHours[parkName];
+  if (!data) return null;
+  const dateKey = day.dateKey;
+  if (!dateKey || !data.dates[dateKey]) return null;
+  const customKey = parkName + '||' + dateKey;
+  return {
+    hours: customHours[customKey] || data.dates[dateKey],
+    isCustom: !!customHours[customKey],
+    emoji: data.emoji
+  };
+}
+
+function renderCalendar() {
+  const container = document.getElementById('calendarContent');
+  let html = '<div class="cal-grid">';
+
+  TRIP_DAYS.forEach(day => {
+    const dayData = calendarData[day.short] || { restaurants: [], notes: '' };
+    const selectedPark = dayParks[day.short] || '';
+    const parkInfo = PARK_OPTIONS.find(p => p.val === selectedPark);
+    const safeDay = day.short.replace(/[^a-z0-9]/gi, '_');
+
+    // ---- Park hours (uses dateKey for reliable lookup) ----
+    let hoursHtml = '';
+    if (selectedPark && parkHours[selectedPark]) {
+      const h = getParkHours(selectedPark, day);
+      if (h) {
+        hoursHtml = `<div class="cal-park-hours">
+          <span class="cal-park-name">${h.emoji} ${selectedPark}</span>:
+          <span${h.isCustom ? ' style="color:var(--teal);font-weight:600;"' : ''}>${h.hours}${h.isCustom ? ' ✓' : ''}</span>
+        </div>`;
+      }
+    } else if (selectedPark === 'Disney Springs') {
+      hoursHtml = `<div style="font-size:0.78rem;color:var(--text-light);font-style:italic;">Disney Springs is open 10:00am – 11:00pm most days</div>`;
+    } else if (selectedPark === 'Free Day') {
+      hoursHtml = `<div style="font-size:0.78rem;color:var(--text-light);font-style:italic;">🏖️ Enjoy your resort day!</div>`;
+    } else {
+      // No park selected — show all parks compactly
+      hoursHtml = Object.entries(parkHours).map(([pName, data]) => {
+        const h = getParkHours(pName, day);
+        if (!h) return '';
+        const short = pName.replace('Hollywood Studios','HS').replace('Animal Kingdom','AK').replace('Magic Kingdom','MK');
+        return `<div class="cal-park-hours"><span class="cal-park-name">${h.emoji} ${short}</span>: <span${h.isCustom ? ' style="color:var(--teal);"' : ''}>${h.hours}</span></div>`;
+      }).join('');
+    }
+
+    // ---- Dining plans (added via + Add button) ----
+    const rListHtml = dayData.restaurants.map((r, i) =>
+      `<div class="cal-restaurant-item">
+        <span class="cal-r-name">${r.name}</span>
+        <span class="cal-r-type">${getTypeLabel(r.type)}</span>
+        <span class="cal-r-remove" onclick="removeFromDay('${day.short}',${i})">✕</span>
+      </div>`
+    ).join('');
+
+    // ---- Must Do items for this day ----
+    const mustDoArr = Array.from(mustDo);
+    const mustDoOptions = mustDoArr.length
+      ? `<option value="">— Add from Must Do list —</option>` +
+        mustDoArr.map(n => `<option value="${n.replace(/"/g,'&quot;')}">${n}</option>`).join('')
+      : `<option value="">— Star restaurants to populate this list —</option>`;
+
+    // Must Do cards already added to this day
+    const dayMustDos = dayData.mustDos || [];
+    const mustDoCardsHtml = dayMustDos.map((md, mi) => {
+      const items = mustDoItems[md.name] || [];
+      const allItems = [...(md.famous || []), ...items];
+      const itemsHtml = allItems.map((itm, ii) => {
+        const isCustom = ii >= (md.famous || []).length;
+        return `<li class="mdi-item${isCustom ? ' is-custom' : ''}">
+          ${itm}
+          ${isCustom ? `<span class="mdi-item-remove" onclick="removeMdiItem('${md.name.replace(/'/g,"\'")}',${ii - (md.famous||[]).length})">✕</span>` : ''}
+        </li>`;
+      }).join('');
+      const inputId = 'mdi_${safeDay}_' + mi;
+      return `<div class="mdi-card">
+        <div class="mdi-header">
+          <span class="mdi-name">★ ${md.name}</span>
+          <button onclick="removeMustDoFromDay('${day.short}',${mi})" style="background:none;border:none;cursor:pointer;font-size:0.72rem;color:var(--text-light);padding:0.1rem 0.3rem;border-radius:3px;" title="Remove">✕</button>
+        </div>
+        <ul class="mdi-items-list">${itemsHtml || '<li class="mdi-item" style="color:var(--text-light);font-style:italic;">No items listed yet</li>'}</ul>
+        <div class="mdi-add-row">
+          <input class="mdi-add-input" id="${inputId}" type="text" placeholder="Add a specific item to try..."
+            onkeydown="if(event.key==='Enter')addMdiItem('${md.name.replace(/'/g,"\'")}','${inputId}')">
+          <button class="mdi-add-btn" onclick="addMdiItem('${md.name.replace(/'/g,"\'")}','${inputId}')">+ Try</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    // ---- Park select options ----
+    const parkSelectOptions = PARK_OPTIONS.map(p =>
+      `<option value="${p.val}"${p.val === selectedPark ? ' selected' : ''}>${p.emoji ? p.emoji + ' ' : ''}${p.label}</option>`
+    ).join('');
+
+    const pillHtml = parkInfo && selectedPark
+      ? `<span id="parkpill_${safeDay}" class="park-pill ${parkInfo.cls}">${parkInfo.emoji} ${parkInfo.label}</span>`
+      : `<span id="parkpill_${safeDay}"></span>`;
+
+    html += `<div class="cal-day-card">
+      <div class="cal-day-header">
+        <div>
+          <div class="cal-day-date">${day.short}${pillHtml}</div>
+          <div class="cal-day-dow">${day.dow}</div>
+        </div>
+        <div style="font-size:0.7rem;color:rgba(240,215,140,0.5);">${dayData.restaurants.length + (dayData.mustDos||[]).length} dining</div>
+      </div>
+      <div class="cal-day-body">
+        <div class="cal-section-label">Where are you going?</div>
+        <select class="day-park-select" onchange="saveDayPark('${day.short}',this.value)">${parkSelectOptions}</select>
+
+        <div class="cal-section-label" style="margin-top:0.75rem;">Park Hours</div>
+        ${hoursHtml || '<div style="font-size:0.78rem;color:var(--text-light);font-style:italic;">Select a park above to see hours</div>'}
+
+        <div class="cal-section-label" style="margin-top:0.75rem;">⭐ Must Do Dining</div>
+        ${mustDoArr.length
+          ? `<select class="cal-mustdo-select" onchange="addMustDoToDay('${day.short}',this)"><option value="">— Add from Must Do list —</option>${mustDoArr.map(n=>`<option value="${n.replace(/"/g,'&quot;')}">${n}</option>`).join('')}</select>`
+          : `<div style="font-size:0.78rem;color:var(--text-light);font-style:italic;margin-top:0.3rem;">Star restaurants in the Dining Guide to populate this list</div>`
+        }
+        ${mustDoCardsHtml}
+
+        <div class="cal-section-label" style="margin-top:0.75rem;">📋 Other Dining Plans</div>
+        ${rListHtml || '<div style="font-size:0.78rem;color:var(--text-light);font-style:italic;margin-bottom:0.3rem;">None added yet</div>'}
+        <button class="add-to-day-btn" onclick="openModal('${day.short}','${day.label}')">+ Add any restaurant</button>
+
+        <div class="cal-section-label" style="margin-top:0.75rem;">Notes</div>
+        <textarea class="cal-notes-input" placeholder="Park plan, reservations, reminders..." oninput="saveNotes('${day.short}',this.value)">${dayData.notes || ''}</textarea>
+      </div>
+    </div>`;
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function saveDayPark(dayShort, val) {
+  dayParks[dayShort] = val;
+  autosave();
+  // re-render just the header pill without full re-render to avoid losing focus
+  const pill = document.getElementById('parkpill_' + dayShort.replace(/[^a-z0-9]/gi,'_'));
+  if (pill) {
+    const info = PARK_OPTIONS.find(p => p.val === val);
+    if (info && val) { pill.className = 'park-pill ' + info.cls; pill.textContent = info.emoji + ' ' + info.label; }
+    else { pill.className = ''; pill.textContent = ''; }
+  }
+}
+
+function saveNotes(dayShort, val) {
+  if (!calendarData[dayShort]) calendarData[dayShort] = { restaurants: [], notes: '' };
+  calendarData[dayShort].notes = val;
+  autosave();
+}
+
+function removeFromDay(dayShort, idx) {
+  if (calendarData[dayShort]) {
+    calendarData[dayShort].restaurants.splice(idx, 1);
+    autosave();
+    renderCalendar();
+  }
+}
+
+// ==================== MODAL ====================
+function openModal(dayShort, dayLabel) {
+  modalTargetDay = dayShort;
+  document.getElementById('modalDayLabel').textContent = dayLabel;
+  document.getElementById('modalSearch').value = '';
+  filterModalResults();
+  document.getElementById('addRestModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('addRestModal').classList.remove('open');
+  modalTargetDay = null;
+}
+
+document.addEventListener('click', e => {
+  if (e.target === document.getElementById('addRestModal')) closeModal();
+});
+
+function filterModalResults() {
+  const q = document.getElementById('modalSearch').value.toLowerCase();
+  const all = getAllRestaurants();
+  const results = all.filter(r => !q || r.name.toLowerCase().includes(q) || (r.loc||'').toLowerCase().includes(q)).slice(0, 40);
+  const ul = document.getElementById('modalResults');
+  ul.innerHTML = results.map(r => `<li class="modal-result-item" onclick="addToDay('${r.name.replace(/'/g,"\\'")}','${r.type}','${(r.loc||'').replace(/'/g,"\\'")}')">
+    <div>
+      <div class="modal-r-name">${r.name}</div>
+      <div class="modal-r-loc">${r.loc||''} · ${getTypeLabel(r.type)}</div>
+    </div>
+    <span style="font-size:0.75rem;color:var(--gold-dark);font-weight:500;">+ Add</span>
+  </li>`).join('');
+}
+
+function addToDay(rName, rType, rLoc) {
+  if (!modalTargetDay) return;
+  if (!calendarData[modalTargetDay]) calendarData[modalTargetDay] = { restaurants: [], notes: '' };
+  // Prevent duplicates
+  if (!calendarData[modalTargetDay].restaurants.find(r => r.name === rName)) {
+    calendarData[modalTargetDay].restaurants.push({ name: rName, type: rType, loc: rLoc });
+  }
+  autosave();
+  closeModal();
+  renderCalendar();
+}
+
+// ==================== HOURS ====================
+function renderHours() {
+  const container = document.getElementById('hoursContent');
+  let html = '';
+  Object.entries(parkHours).forEach(([park, data]) => {
+    const datesHtml = Object.entries(data.dates).map(([date, defaultHours]) => {
+      const customKey = park + '||' + date;
+      const isCustom = !!customHours[customKey];
+      const displayHours = customHours[customKey] || defaultHours;
+      const isEditing = editingHour === customKey;
+      const hoursCell = isEditing
+        ? `<span style="display:flex;gap:0.4rem;align-items:center;">
+            <input class="hours-input" id="hi_${customKey.replace(/[^a-z0-9]/gi,'_')}" value="${displayHours}" onkeydown="if(event.key==='Enter')saveHour('${park}','${date}')">
+            <button class="save-hours-btn" onclick="saveHour('${park}','${date}')">Save</button>
+            <button class="save-hours-btn" style="background:var(--text-light);" onclick="cancelEditHour()">✕</button>
+          </span>`
+        : `<span style="display:flex;gap:0.5rem;align-items:center;">
+            <span class="day-hours${isCustom?' custom-hour':''}">${displayHours}${isCustom?' ✓':''}</span>
+            <button class="edit-hours-btn" onclick="startEditHour('${park}','${date}')">✏️</button>
+            ${isCustom?`<button class="edit-hours-btn" onclick="resetHour('${park}','${date}')" title="Reset to default">↺</button>`:''}
+          </span>`;
+      return `<div class="day-row"><span class="day-name">${date}</span>${hoursCell}</div>`;
+    }).join('');
+
+    html += `<div style="margin-bottom:2rem;">
+      <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+        <span style="font-size:1.4rem;">${data.emoji}</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);">${park}</h3>
+      </div>
+      <div style="background:var(--teal-light);border:1px solid rgba(29,158,117,0.25);border-radius:8px;padding:0.6rem 1rem;margin-bottom:0.75rem;font-size:0.8rem;color:#0F6E56;">
+        ℹ️ ${data.note} Click ✏️ to edit any time with confirmed hours. Green ✓ = your confirmed time.
+      </div>
+      <div class="park-hours-card"><div class="phc-body">${datesHtml}</div></div>
+    </div>`;
+  });
+
+  html += `<div style="background:#FFF8E7;border:1px solid #E8C850;border-radius:8px;padding:1rem 1.25rem;margin-top:1rem;">
+    <p style="font-size:0.85rem;color:var(--gold-dark);font-weight:600;margin-bottom:0.3rem;">⚠️ Always Verify Park Hours</p>
+    <p style="font-size:0.82rem;color:var(--text-muted);">Verify official hours at <a href="https://disneyworld.disney.go.com/calendars/" style="color:var(--gold-dark);">disneyworld.disney.go.com</a> or in My Disney Experience. Early Theme Park Entry (30 min) is available for Disney resort hotel guests.</p>
+  </div>`;
+  container.innerHTML = html;
+}
+
+function startEditHour(park, date) {
+  editingHour = park + '||' + date;
+  renderHours();
+  const inputId = 'hi_' + (park + '||' + date).replace(/[^a-z0-9]/gi,'_');
+  const el = document.getElementById(inputId);
+  if (el) { el.focus(); el.select(); }
+}
+
+function saveHour(park, date) {
+  const customKey = park + '||' + date;
+  const inputId = 'hi_' + customKey.replace(/[^a-z0-9]/gi,'_');
+  const el = document.getElementById(inputId);
+  if (el && el.value.trim()) {
+    customHours[customKey] = el.value.trim();
+  }
+  editingHour = null;
+  autosave();
+  renderHours();
+  // Also refresh calendar if open
+  if (document.getElementById('calendar').classList.contains('active')) renderCalendar();
+}
+
+function resetHour(park, date) {
+  delete customHours[park + '||' + date];
+  autosave();
+  renderHours();
+  if (document.getElementById('calendar').classList.contains('active')) renderCalendar();
+}
+
+function cancelEditHour() {
+  editingHour = null;
+  renderHours();
+}
+
+// ==================== SHOWS ====================
+function renderShows() {
+  const container = document.getElementById('showsContent');
+  let html = '';
+  showsData.forEach(parkData => {
+    const cardsHtml = parkData.shows.map(show => {
+      const timesHtml = Object.entries(show.times).map(([key, defaultVal]) => {
+        const customKey = parkData.park + '||' + show.name + '||' + key;
+        const isCustom = !!customShowTimes[customKey];
+        const displayVal = customShowTimes[customKey] || defaultVal;
+        const isEditing = editingShow === customKey;
+        const label = key === 'typical' ? 'Typical times' : key.charAt(0).toUpperCase() + key.slice(1);
+        const valCell = isEditing
+          ? `<span style="display:flex;gap:0.35rem;align-items:center;flex:1;">
+              <input class="show-time-input" id="si_${customKey.replace(/[^a-z0-9]/gi,'_')}" value="${displayVal}" onkeydown="if(event.key==='Enter')saveShowTime('${parkData.park}','${show.name}','${key}')">
+              <button class="save-hours-btn" onclick="saveShowTime('${parkData.park}','${show.name}','${key}')">Save</button>
+              <button class="save-hours-btn" style="background:var(--text-light);" onclick="cancelEditShow()">✕</button>
+            </span>`
+          : `<span class="show-time-val${isCustom?' custom-time':''}">${displayVal}${isCustom?' ✓':''}
+              <button class="edit-show-btn" onclick="startEditShow('${parkData.park}','${show.name}','${key}')">✏️</button>
+              ${isCustom?`<button class="edit-show-btn" onclick="resetShowTime('${parkData.park}','${show.name}','${key}')" title="Reset">↺</button>`:''}
+            </span>`;
+        return `<div class="show-time-row"><span class="show-time-label">${label}:</span>${valCell}</div>`;
+      }).join('');
+
+      return `<div class="show-card">
+        <span class="show-type-badge type-${show.type}">${{fireworks:'✨ Fireworks/Nighttime',parade:'🎉 Parade',show:'🎭 Show',entertainment:'🎶 Live Entertainment'}[show.type]||show.type}</span>
+        <h4>${show.name}</h4>
+        <div class="show-times">${timesHtml}</div>
+        ${show.note?`<p class="show-note">💡 ${show.note}</p>`:''}
+      </div>`;
+    }).join('');
+
+    html += `<div class="show-park-section">
+      <div class="show-park-title"><span>${parkData.emoji}</span> ${parkData.park}</div>
+      <div class="show-cards">${cardsHtml}</div>
+    </div>`;
+  });
+
+  html += `<div style="background:#FFF8E7;border:1px solid #E8C850;border-radius:8px;padding:1rem 1.25rem;margin-top:1.5rem;">
+    <p style="font-size:0.85rem;color:var(--gold-dark);font-weight:600;margin-bottom:0.3rem;">⚠️ Always Verify Show Times</p>
+    <p style="font-size:0.82rem;color:var(--text-muted);">Click ✏️ next to any time to enter confirmed times from My Disney Experience. Green ✓ = your confirmed time. Lightning Lane recommended for Festival of the Lion King and Fantasmic!</p>
+  </div>`;
+  container.innerHTML = html;
+}
+
+function startEditShow(park, showName, key) {
+  editingShow = park + '||' + showName + '||' + key;
+  renderShows();
+  const inputId = 'si_' + editingShow.replace(/[^a-z0-9]/gi,'_');
+  const el = document.getElementById(inputId);
+  if (el) { el.focus(); el.select(); }
+}
+
+function saveShowTime(park, showName, key) {
+  const customKey = park + '||' + showName + '||' + key;
+  const inputId = 'si_' + customKey.replace(/[^a-z0-9]/gi,'_');
+  const el = document.getElementById(inputId);
+  if (el && el.value.trim()) customShowTimes[customKey] = el.value.trim();
+  editingShow = null;
+  autosave();
+  renderShows();
+}
+
+function resetShowTime(park, showName, key) {
+  delete customShowTimes[park + '||' + showName + '||' + key];
+  autosave();
+  renderShows();
+}
+
+function cancelEditShow() {
+  editingShow = null;
+  renderShows();
+}
+
+// ==================== MUST-DO DAY FUNCTIONS ====================
+
+function addMustDoToDay(dayShort, selectEl) {
+  const rName = selectEl.value;
+  if (!rName) return;
+  if (!calendarData[dayShort]) calendarData[dayShort] = { restaurants: [], notes: '', mustDos: [] };
+  if (!calendarData[dayShort].mustDos) calendarData[dayShort].mustDos = [];
+  // Prevent duplicates
+  if (calendarData[dayShort].mustDos.find(md => md.name === rName)) {
+    selectEl.value = '';
+    return;
+  }
+  // Find the restaurant data to get famous items
+  const allR = getAllRestaurants();
+  const r = allR.find(r => r.name === rName);
+  calendarData[dayShort].mustDos.push({
+    name: rName,
+    type: r ? r.type : 'table',
+    famous: r ? (r.famous || []) : []
+  });
+  selectEl.value = '';
+  autosave();
+  renderCalendar();
+}
+
+function removeMustDoFromDay(dayShort, idx) {
+  if (calendarData[dayShort] && calendarData[dayShort].mustDos) {
+    calendarData[dayShort].mustDos.splice(idx, 1);
+    autosave();
+    renderCalendar();
+  }
+}
+
+function addMdiItem(rName, inputId) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const val = input.value.trim();
+  if (!val) return;
+  if (!mustDoItems[rName]) mustDoItems[rName] = [];
+  mustDoItems[rName].push(val);
+  input.value = '';
+  autosave();
+  renderCalendar();
+  // Also re-render must do list if visible
+  if (document.getElementById('mustdo').classList.contains('active')) renderMustDo();
+}
+
+function removeMdiItem(rName, idx) {
+  if (mustDoItems[rName]) {
+    mustDoItems[rName].splice(idx, 1);
+    autosave();
+    renderCalendar();
+    if (document.getElementById('mustdo').classList.contains('active')) renderMustDo();
+  }
+}
+
+// ==================== INIT ====================
+const hadSavedData = loadFromStorage();
+renderRestaurants();
+if (hadSavedData) {
+  // Brief delay so the UI renders first
+  setTimeout(() => showToast('✅ Your saved trip data has been restored!'), 400);
+}
+</script>
+</body>
+</html>
